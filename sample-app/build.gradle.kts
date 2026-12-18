@@ -8,6 +8,7 @@ plugins {
 kotlin { jvmToolchain(21) }
 
 extra["kotlin.version"] = "2.2.21"
+extra["tomcat.version"] = "10.1.59" // CVE fixes (Trivy)
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")

@@ -1,0 +1,43 @@
+# Same stages as .github/workflows/ci.yml; run locally with gitlab-ci-local (docker executor).
+stages: [build, test, scan]
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-ci"
+  GOTOOLCHAIN: local
+
+build-jars:
+  stage: build
+  image: eclipse-temurin:21.0.13.1_2-jdk
+  script:
+    - ./gradlew --console=plain -q bootJar
+    - ls -l hub/build/libs sample-app/build/libs
+  artifacts:
+    paths: [hub/build/libs/, sample-app/build/libs/]
+
+unit-tests:
+  stage: test
+  image: eclipse-temurin:21.0.13.1_2-jdk
+  script:
+    - ./gradlew --console=plain :hub:test --tests '*ClaimMappingTest' --tests '*ScimFilterTest' --tests '*ScimServiceTest'
+  artifacts:
+    reports: { junit: hub/build/test-results/test/*.xml }
+
+go-test:
+  stage: test
+  image: golang:1.23.12-alpine
+  script:
+    - cd scimsync && go vet ./... && go test -v ./...
+
+helm-lint:
+  stage: test
+  image: { name: alpine/helm:3.19.0, entrypoint: [""] }
+  script:
+    - cp hr/employees.csv charts/idhub/files/employees.csv
+    - helm lint charts/idhub
+    - helm template idhub charts/idhub --set secrets.mode=keyvault --set postgres.external=true --set publicServices=true > /dev/null
+
+trivy-fs:
+  stage: scan
+  image: { name: aquasec/trivy:0.76.2, entrypoint: [""] }
+  script:
+    - trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 --skip-dirs .gradle-ci --skip-dirs tests/e2e/node_modules --skip-dirs .local .

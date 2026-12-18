@@ -16,3 +16,4 @@ scimsync/scimsync
 scimsync/scimsync.exe
 .gitlab-ci-local/
 charts/idhub/files/employees.csv
+.gradle-ci/

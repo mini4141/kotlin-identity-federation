@@ -1,0 +1,19 @@
+# Trivy 0.76.2 image scan, HIGH and CRITICAL with a fixed version (2026-12-18); triage in docs/threat-model.md
+
+== kif/hub:dev
+  Java: 10 (CRITICAL 2, HIGH 8)
+    CRITICAL CVE-2026-47884 org.springframework:spring-webmvc 6.2.19 -> 7.0.9
+    CRITICAL CVE-2026-47890 org.springframework:spring-webmvc 6.2.19 -> 7.0.9
+
+== kif/sample-app:dev
+  Java: 7 (CRITICAL 2, HIGH 5)
+    CRITICAL CVE-2026-47884 org.springframework:spring-webmvc 6.2.19 -> 7.0.9
+    CRITICAL CVE-2026-47890 org.springframework:spring-webmvc 6.2.19 -> 7.0.9
+
+== kif/openidm:dev
+  kif/openidm:dev (ubuntu 24.04): 2 (CRITICAL 0, HIGH 2)
+
+== kif/scimsync:dev
+  scimsync: 59 (CRITICAL 2, HIGH 57)
+    CRITICAL CVE-2026-33186 google.golang.org/grpc v1.71.0 -> 1.79.3
+    CRITICAL CVE-2025-68121 stdlib v1.23.12 -> 1.24.13, 1.25.7, 1.26.0-rc.3

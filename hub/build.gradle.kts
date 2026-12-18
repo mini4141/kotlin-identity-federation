@@ -9,6 +9,7 @@ plugins {
 kotlin { jvmToolchain(21) }
 
 extra["kotlin.version"] = "2.2.21"
+extra["tomcat.version"] = "10.1.59" // CVE fixes (Trivy)
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
@@ -25,6 +26,7 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("io.opentelemetry:opentelemetry-api:1.56.0")
     runtimeOnly("org.postgresql:postgresql")
+    constraints { implementation("org.bouncycastle:bcprov-jdk18on:1.85") { because("CVE fixes; 1.72 comes with OpenSAML") } }
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")

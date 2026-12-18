@@ -45,8 +45,7 @@ scimsync() { # scimsync push|diff
   if [ "$MODE" = compose ]; then dc run --rm -T scimsync "$1" 2>/dev/null
   else
     local job="scimsync-$1-$(date +%s)"
-    kc create job "$job" --from=cronjob/scimsync >/dev/null
-    kc patch job "$job" --type=json -p "[{\"op\":\"replace\",\"path\":\"/spec/template/spec/containers/0/args\",\"value\":[\"$1\"]}]" >/dev/null 2>&1 || true
+    kc create job "$job" --from=cronjob/scimsync --dry-run=client -o yaml | sed "s/^\( *\)- push$/\1- $1/" | kc apply -f - >/dev/null
     kc wait --for=condition=complete "job/$job" --timeout=120s >/dev/null
     kc logs "job/$job"
   fi
