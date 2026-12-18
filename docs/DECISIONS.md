@@ -20,3 +20,8 @@
 | 2026-12-18 | Playwright 1.65.1 | Matches the chromium-1255 build already installed, so no browser download |
 | 2026-12-18 | OpenAM data store DN cache off (`sun-idrepo-ldapv3-dncache-enabled=false`) and the identity caches off by JVM options | A leaver who rejoined could not sign in: OpenAM kept the deleted DN as missing (found on the second joiner-leaver run) |
 | 2026-12-18 | Dependency-Check runs in CI with `NVD_API_KEY` when the secret exists, otherwise with a 16 s NVD delay and a cached data folder; the job is `continue-on-error` | The keyless NVD API refused the first run (rate limit); no public mirror exists |
+| 2026-12-18 | Images go into kind with `docker save --platform linux/amd64 | ctr images import` | `kind load docker-image` fails on multi-platform images with Docker's containerd image store |
+| 2026-12-18 | OpenAM gets a fixed ClusterIP (`openamClusterIP`: 10.96.100.100 on kind, 10.0.100.100 on AKS); pods map `openam.example.test` to it with `hostAliases` | The hub fetches IdP metadata by the public name without DNS records or hairpin traffic |
+| 2026-12-18 | Secrets on AKS: Key Vault + Secrets Store CSI driver (AKS add-on identity, access policy `Get`), synced to the `idhub-secrets` Secret; signing keys mounted as files | Same env names as locally; Terraform copies `.local/.env` and `.local/keys` into Key Vault |
+| 2026-12-18 | Log Analytics retention 30 days (the minimum for PerGB2018), daily cap 1 GB; the workspace is deleted with the resource group | The 1-day retention in the guardrails is not possible on this SKU |
+| 2026-12-18 | gitlab-ci-local 4.78.0 runs in a `node:24-bookworm` container with the Docker socket (`scripts/gitlab-ci-local.sh`) | It needs rsync, which Git Bash lacks |

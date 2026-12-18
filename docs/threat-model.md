@@ -48,4 +48,5 @@ flowchart LR
 | BouncyCastle CVEs | `bcprov-jdk18on` 1.72 (via OpenSAML) | Fixed: constrained to 1.85; SAML login re-tested |
 | Alpine OS packages | base image | Fixed: `apk upgrade` at build |
 | CVE-2025-68121 (stdlib), CVE-2026-33186 (grpc) | scimsync | The spec pins Go 1.23, and the fixes need Go 1.24+. scimsync is an internal CLI with no listening port. Accepted; moving to Go 1.25 is the fix |
+| Dependency-Check (CI, `logs/dependency-check-ci.txt`) | first run scanned every Gradle configuration, including the Kotlin compiler | Now limited to `runtimeClasspath`; BouncyCastle `bcpkix`/`bcutil` also constrained to 1.85; remaining matches overlap the Trivy list above |
 | OpenAM, OpenDJ, OpenIDM images | upstream | Not rebuilt here; watched through upstream releases |

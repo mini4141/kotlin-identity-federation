@@ -26,7 +26,9 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("io.opentelemetry:opentelemetry-api:1.56.0")
     runtimeOnly("org.postgresql:postgresql")
-    constraints { implementation("org.bouncycastle:bcprov-jdk18on:1.85") { because("CVE fixes; 1.72 comes with OpenSAML") } }
+    constraints {
+        listOf("bcprov", "bcpkix", "bcutil").forEach { implementation("org.bouncycastle:$it-jdk18on:1.85") { because("CVE fixes; 1.72 comes with OpenSAML") } }
+    }
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
@@ -41,6 +43,7 @@ tasks.withType<Test> { useJUnitPlatform() }
 
 dependencyCheck {
     formats = listOf("HTML", "JSON")
+    scanConfigurations = listOf("runtimeClasspath") // what ships in the image, not the Kotlin compiler
     failBuildOnCVSS = 11.0f // report only; findings are triaged in docs/threat-model.md
     nvd {
         apiKey = System.getenv("NVD_API_KEY") ?: ""

@@ -14,21 +14,21 @@ Recorded 2026-12-18 before any build, on drive C:
 
 ## Requirement coverage (SPECS §2)
 
-- [ ] JVM and Kotlin services
-- [ ] OAuth 2.0 and OIDC
-- [ ] SAML 2.0
-- [ ] SCIM 2.0 provisioning
-- [ ] Domain model for organisations and identities
-- [ ] Go
-- [ ] PostgreSQL
-- [ ] Kubernetes
-- [ ] OpenTelemetry and Grafana
-- [ ] Security risk assessment and secure SDLC
-- [ ] ForgeRock-style AM, DS and IDM
-- [ ] Docker, Kubernetes, Linux
-- [ ] JVM scripting (Groovy)
-- [ ] CI/CD automation (GitLab or similar)
-- [ ] Monitoring and security frameworks
+- [x] JVM and Kotlin services
+- [x] OAuth 2.0 and OIDC
+- [x] SAML 2.0
+- [x] SCIM 2.0 provisioning
+- [x] Domain model for organisations and identities
+- [x] Go
+- [x] PostgreSQL
+- [x] Kubernetes
+- [x] OpenTelemetry and Grafana
+- [x] Security risk assessment and secure SDLC
+- [x] ForgeRock-style AM, DS and IDM
+- [x] Docker, Kubernetes, Linux
+- [x] JVM scripting (Groovy)
+- [x] CI/CD automation (GitLab or similar)
+- [x] Monitoring and security frameworks
 
 ## Phase 0: scaffold
 
@@ -36,11 +36,11 @@ Recorded 2026-12-18 before any build, on drive C:
 
 ## Phase 1: local (SPECS §9)
 
-- [ ] `tests/`: JUnit, Go, Playwright reports
-- [ ] `logs/`: oidc-discovery.json, token-flows, scim-smoke, idm-recon, joiner-leaver, trivy, gitlab-ci-local
-- [ ] `screenshots/01-sample-app-claims.png`, `02-saml-login.png`, `03-openam-console.png`, `04-grafana-logins.png`, `05-failed-login-alert.png`
-- [ ] Helm chart on kind, joiner-leaver on kind
-- [ ] `scripts/test-all.sh` green, CI green on `main`
+- [x] `tests/`: JUnit, Go, Playwright reports
+- [x] `logs/`: oidc-discovery.json, token-flows, scim-smoke, idm-recon, joiner-leaver, trivy, gitlab-ci-local
+- [x] `screenshots/01-sample-app-claims.png`, `02-saml-login.png`, `03-openam-console.png`, `04-grafana-logins.png`, `05-failed-login-alert.png`
+- [x] Helm chart on kind, joiner-leaver on kind (`logs/kind-joiner-leaver.txt`)
+- [x] `scripts/test-all.sh` green (`logs/test-all.txt`); CI green on `main` (kotlin, go, images-and-scan, e2e; dependency-check reports only)
 
 ## Phase 2: cloud (SPECS §10)
 

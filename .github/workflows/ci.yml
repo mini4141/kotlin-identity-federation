@@ -62,7 +62,7 @@ jobs:
         run: ./gradlew --console=plain :hub:dependencyCheckAnalyze
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: dependency-check, path: hub/build/reports/dependency-check-report.* }
+        with: { name: dependency-check, path: "**/dependency-check-report.*" }
 
   e2e:
     runs-on: ubuntu-latest
