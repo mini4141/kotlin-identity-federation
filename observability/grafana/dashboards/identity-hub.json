@@ -197,7 +197,7 @@
   {
    "id": 7,
    "type": "timeseries",
-   "title": "Sync CLI provisioning calls per minute",
+   "title": "Sync CLI changes pushed per run",
    "gridPos": {
     "x": 12,
     "y": 13,
@@ -221,7 +221,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (action) (increase(scimsync_operations_total[1m]))",
+     "expr": "sum by (action) (last_over_time(scimsync_operations_total[1m]))",
      "legendFormat": "{{action}}"
     }
    ]

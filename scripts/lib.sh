@@ -5,10 +5,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export MSYS_NO_PATHCONV=1
+[ -f "$ROOT/.local/.env" ] || bash "$ROOT/scripts/gen-local-secrets.sh" >/dev/null
 set -a; . "$ROOT/.local/.env"; set +a
 MODE=${MODE:-compose}
 NS=${NS:-kif}
 HUB=http://hub.example.test:9000
+NULL_OUT=$([ -n "${MSYSTEM:-}" ] && echo NUL || echo /dev/null) # Windows curl cannot write to /dev/null with path conversion off
 APP=http://app.example.test:8081
 HUB_IP=${HUB_IP:-${HOST_IP:-127.0.0.1}}
 APP_IP=${APP_IP:-${HOST_IP:-127.0.0.1}}
@@ -65,10 +67,10 @@ oidc_code_flow() { # oidc_code_flow <user> <password>
   redirect="$APP/login/oauth2/code/hub"
   auth="$HUB/oauth2/authorize?response_type=code&client_id=sample-app&scope=openid%20profile%20email&state=s1"
   auth+="&redirect_uri=$(printf %s "$redirect" | sed 's/:/%3A/g; s#/#%2F#g')&code_challenge=$challenge&code_challenge_method=S256"
-  hcurl -c "$jar" -b "$jar" -o /dev/null "$auth"
+  hcurl -c "$jar" -b "$jar" -o "$NULL_OUT" "$auth"
   csrf=$(hcurl -c "$jar" -b "$jar" "$HUB/login" | grep -o 'name="_csrf" value="[^"]*"' | cut -d'"' -f4)
-  hcurl -c "$jar" -b "$jar" -o /dev/null --data-urlencode "username=$1" --data-urlencode "password=$2" --data-urlencode "_csrf=$csrf" "$HUB/login"
-  loc=$(hcurl -c "$jar" -b "$jar" -o /dev/null -w '%{redirect_url}' "$auth")
+  hcurl -c "$jar" -b "$jar" -o "$NULL_OUT" --data-urlencode "username=$1" --data-urlencode "password=$2" --data-urlencode "_csrf=$csrf" "$HUB/login"
+  loc=$(hcurl -c "$jar" -b "$jar" -o "$NULL_OUT" -w '%{redirect_url}' "$auth")
   rm -f "$jar"
   code=$(sed -n 's/.*[?&]code=\([^&]*\).*/\1/p' <<<"$loc")
   [ -n "$code" ] || { echo "no authorization code (redirect: ${loc:-none})" >&2; return 1; }
