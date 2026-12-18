@@ -1,0 +1,13 @@
+# helm status
+NAME: idhub
+LAST DEPLOYED: Fri Dec 18 16:44:25 2026
+NAMESPACE: kif
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+RESOURCES:
+==> v1/StatefulSet
+
+# helm list
+NAME 	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART      	APP VERSION
+idhub	kif      	2       	2026-12-18 16:44:25.9433917 +0700 +07	deployed	idhub-0.1.0	0.1.0      

@@ -1,0 +1,16 @@
+NAME                             READY   STATUS      RESTARTS   AGE     IP            NODE                NOMINATED NODE   READINESS GATES
+grafana-5c777b9fbb-5fl55         1/1     Running     0          6m59s   10.244.0.8    kif-control-plane   <none>           <none>
+hub-f6b6f64b8-nlkk7              1/1     Running     0          6m59s   10.244.0.9    kif-control-plane   <none>           <none>
+openam-fd7bcb48f-q2rq6           1/1     Running     0          6m59s   10.244.0.12   kif-control-plane   <none>           <none>
+opendj-0                         1/1     Running     0          6m59s   10.244.0.5    kif-control-plane   <none>           <none>
+openidm-574f88fcb8-xfh2b         1/1     Running     0          6m59s   10.244.0.10   kif-control-plane   <none>           <none>
+otel-collector-f749c5df5-tflhv   1/1     Running     0          6m59s   10.244.0.13   kif-control-plane   <none>           <none>
+postgres-0                       1/1     Running     0          6m59s   10.244.0.6    kif-control-plane   <none>           <none>
+prometheus-7d9b96cc98-qj6jk      1/1     Running     0          6m59s   10.244.0.14   kif-control-plane   <none>           <none>
+sample-app-795df47bf6-qb84q      1/1     Running     0          6m59s   10.244.0.7    kif-control-plane   <none>           <none>
+scimsync-29959780-4brtr          0/1     Error       0          4m59s   10.244.0.18   kif-control-plane   <none>           <none>
+scimsync-29959780-6kcpj          0/1     Error       0          4m48s   10.244.0.19   kif-control-plane   <none>           <none>
+scimsync-29959782-czsjt          0/1     Error       0          2m59s   10.244.0.20   kif-control-plane   <none>           <none>
+scimsync-29959782-vzxc2          0/1     Error       0          2m49s   10.244.0.21   kif-control-plane   <none>           <none>
+scimsync-29959784-dkj7s          0/1     Completed   0          59s     10.244.0.22   kif-control-plane   <none>           <none>
+scimsync-push-1797587090-g486p   0/1     Completed   0          8s      10.244.0.23   kif-control-plane   <none>           <none>
