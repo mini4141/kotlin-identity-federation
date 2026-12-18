@@ -1,0 +1,12 @@
+[08:29:28] discovery: issuer http://hub.example.test:9000
+[08:29:28] JWKS kids: "kid":"signing-key-1" "kid":"signing-key-2" 
+[08:29:28] client credentials (reporting-service, scope reports.read)
+  token header: {"kid":"signing-key-2","alg":"RS256"}
+  GET http://app.example.test:8081/api/report -> {"client":"reporting-service","scopes":["reports.read"],"report":"headcount-ok"}
+  GET http://app.example.test:8081/api/report without a token -> HTTP 401
+[08:29:29] authorization code + PKCE for asmith
+  {"access_token":"<jwt>","refresh_token":"<redacted>","scope":"openid profile email","id_token":"<jwt>","token_type":"Bearer","expires_in":899}
+  ID token claims: {"sub":"asmith","iss":"http://hub.example.test:9000","preferred_username":"asmith","sid":"_JgWI0A6r92-YhtisglJ8Nq8UURE0qCSaaExZ5q1e8g","aud":"sample-app","idp":"opendj-ldap","azp":"sample-app","auth_time":1797582570,"name":"Alice Smith","employee_number":"1001","exp":1797584370,"iat":1797582570,"jti":"deed88f3-bbc4-45f8-adf3-1d47a658c13a","email":"alice.smith@example.test"}
+[08:29:31] introspection: {"active":true,"sub":"asmith","iss":"http://hub.example.test:9000","preferred_username":"asmith","aud":["sample-app"],"nbf":1797582570,"idp":"opendj-ldap","scop
+[08:29:31] revocation: HTTP 200
+[08:29:32] introspection after revocation: {"active":false}

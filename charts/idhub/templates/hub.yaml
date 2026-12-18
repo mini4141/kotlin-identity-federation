@@ -1,0 +1,59 @@
+{{- $db := ternary (printf "jdbc:postgresql://%s:5432/idhub?sslmode=%s" .Values.postgres.host .Values.postgres.sslmode) "jdbc:postgresql://postgres:5432/idhub" .Values.postgres.external }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hub
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: hub } }
+  template:
+    metadata: { labels: { app: hub } }
+    spec:
+      {{- include "idhub.openamAlias" . | nindent 6 }}
+      containers:
+        - name: hub
+          image: {{ include "idhub.image" (dict "Values" .Values "name" "hub") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "idhub.secretEnv" . | nindent 10 }}
+          env:
+            - { name: HUB_ISSUER, value: {{ .Values.issuer | quote }} }
+            - { name: DB_URL, value: {{ $db | quote }} }
+            - { name: DB_USER, value: idhub }
+            - { name: LDAP_URL, value: "ldap://opendj:1389" }
+            - { name: SAML_IDP_METADATA_URL, value: "http://openam.example.test:8080/openam/saml2/jsp/exportmetadata.jsp?entityid=http://openam.example.test:8080/openam" }
+            - { name: SIGNING_KEYS_DIR, value: {{ ternary "/mnt/kv" "/keys" (eq .Values.secrets.mode "keyvault") }} }
+            - { name: SAMPLE_APP_REDIRECT_URI, value: "{{ .Values.appUrl }}/login/oauth2/code/hub" }
+            - { name: OTEL_SERVICE_NAME, value: hub }
+            - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector:4318" }
+            - { name: OTEL_METRIC_EXPORT_INTERVAL, value: "5000" }
+            - { name: OTEL_LOGS_EXPORTER, value: none }
+          ports: [{ containerPort: 9000 }]
+          startupProbe: { httpGet: { path: /healthz, port: 9000 }, periodSeconds: 5, failureThreshold: 60 }
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 9000 }, periodSeconds: 10 }
+          resources: { requests: { cpu: 200m, memory: 512Mi }, limits: { memory: 1Gi } }
+          volumeMounts:
+            {{- if eq .Values.secrets.mode "keyvault" }}
+            {{- include "idhub.csiMount" . | nindent 12 }}
+            {{- else }}
+            - { name: keys, mountPath: /keys, readOnly: true }
+            {{- end }}
+      volumes:
+        {{- if eq .Values.secrets.mode "keyvault" }}
+        {{- include "idhub.csiVolume" . | nindent 8 }}
+        {{- else }}
+        - { name: keys, secret: { secretName: idhub-signing-keys } }
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: hub }
+spec: { selector: { app: hub }, ports: [{ port: 9000 }] }
+{{- if .Values.publicServices }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: hub-public }
+spec: { type: LoadBalancer, selector: { app: hub }, ports: [{ port: 9000 }] }
+{{- end }}

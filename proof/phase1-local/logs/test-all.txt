@@ -1,0 +1,89 @@
+[08:28:23] == Kotlin unit + Testcontainers integration (JUnit 5, MockK, PostgreSQL, OpenDJ)
+<testsuite name="dev.alvie.idhub.ClaimMappingTest" tests="1" skipped="0" failures="0" errors="0"
+<testsuite name="dev.alvie.idhub.ScimFilterTest" tests="1" skipped="0" failures="0" errors="0"
+<testsuite name="dev.alvie.idhub.ScimIntegrationTest" tests="1" skipped="0" failures="0" errors="0"
+<testsuite name="dev.alvie.idhub.ScimServiceTest" tests="1" skipped="0" failures="0" errors="0"
+[08:28:32] == Go tests (scimsync)
+?   	github.com/alvie/kotlin-identity-federation/scimsync	[no test files]
+?   	github.com/alvie/kotlin-identity-federation/scimsync/internal/directory	[no test files]
+=== RUN   TestComputeJoinerLeaverAndReactivation
+--- PASS: TestComputeJoinerLeaverAndReactivation (0.00s)
+PASS
+ok  	github.com/alvie/kotlin-identity-federation/scimsync/internal/plan	(cached)
+?   	github.com/alvie/kotlin-identity-federation/scimsync/internal/scim	[no test files]
+[08:28:34] == SCIM 2.0 conformance smoke
+PASS 201 create user smoke.user
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-724486acab6b","userName":"smoke.user","displayName":"Smoke User","emails":[{"value":"smoke@example.test","primary":true}],"active":t
+PASS 200 get user by id
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-724486acab6b","userName":"smoke.user","displayName":"Smoke User","emails":[{"value":"smoke@example.test","primary":true}],"active":t
+PASS 200 filter userName eq
+     {"schemas":["urn:ietf:params:scim:api:messages:2.0:ListResponse"],"totalResults":1,"startIndex":1,"itemsPerPage":1,"Resources":[{"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-7244
+PASS 200 patch active=false
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-724486acab6b","userName":"smoke.user","displayName":"Smoke User","emails":[{"value":"smoke@example.test","primary":true}],"active":f
+PASS 201 create group smoke-group with the user
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:Group"],"id":"a5950770-c784-4ca1-a365-43bdb0938ea4","displayName":"smoke-group","members":[{"value":"ccd68045-c9f3-43f0-8ed2-724486acab6b","display":"smoke.user"}],"meta
+     OpenDJ: uniqueMember: uid=smoke.user,ou=people,dc=example,dc=com
+PASS 400 unsupported filter is rejected (invalidFilter)
+     {"status":"400","detail":"only 'userName eq \"value\"' filters are supported","scimType":"invalidFilter","schemas":["urn:ietf:params:scim:api:messages:2.0:Error"]}
+PASS 204 delete user
+PASS 404 deleted user is gone
+     {"status":"404","detail":"User ccd68045-c9f3-43f0-8ed2-724486acab6b not found","scimType":null,"schemas":["urn:ietf:params:scim:api:messages:2.0:Error"]}
+PASS 204 delete group
+RESULT: PASS
+[08:28:41] == Playwright: SAML and OIDC logins
+
+Running 2 tests using 1 worker
+
+  ok 1 login.spec.ts:12:1 › SAML: OpenAM login ends with OIDC claims in the sample app (6.5s)
+  ok 2 login.spec.ts:27:1 › OIDC: hub form login (bind to OpenDJ) ends with the same claims (613ms)
+
+  2 passed (8.3s)
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="8.335104000000001">
+<testsuite name="login.spec.ts" timestamp="2026-12-18T08:28:44.879Z" hostname="" tests="2" failures="0" skipped="0" time="7.139" errors="0">
+<testcase name="SAML: OpenAM login ends with OIDC claims in the sample app" classname="login.spec.ts" time="6.526">
+</testcase>
+<testcase name="OIDC: hub form login (bind to OpenDJ) ends with the same claims" classname="login.spec.ts" time="0.613">
+</testcase>
+</testsuite>
+</testsuites>
+[08:28:53] == Headline: joiner and leaver
+[08:28:53] == joiner: add jdoe to hr/employees.csv
+[08:28:53] OpenIDM reconcile (CSV -> OpenDJ): {"_id":"36ed6616-aa88-4653-a328-298d8318135b-1556","state":"SUCCESS"}
+dn: uid=jdoe,ou=people,dc=example,dc=com
+cn: Jane Doe
+employeeNumber: 1003
+mail: jane.doe@example.test
+[08:28:56] scimsync push (OpenDJ -> hub over SCIM 2.0)
+directory: 3 HR-managed people, hub: 2 users
+create     jdoe (employeeNumber 1003)
+pushed 1 change(s)
+[08:28:59] Playwright: SAML and OIDC logins for jdoe
+
+Running 2 tests using 1 worker
+
+  ok 1 joiner-leaver.spec.ts:10:1 › SAML login for jdoe is allowed (3.2s)
+  ok 2 joiner-leaver.spec.ts:26:1 › OIDC login for jdoe is allowed (640ms)
+
+  2 passed (4.9s)
+[08:29:07] authorization code + PKCE for jdoe (curl)
+{"access_token":"<jwt>","refresh_token":"<redacted>","scope":"openid profile email","id_token":"<jwt>","token_type":"Bearer","expires_in":899}
+introspection: {"active":true,"sub":"jdoe","iss":"http://hub.example.test:9000","preferred_username":"jdoe","aud":["sample-app"],"nbf":1797582548,"idp":"opendj-ldap","scope":"openid profile email","na
+[08:29:09] == leaver: remove jdoe from hr/employees.csv
+[08:29:09] OpenIDM reconcile: {"_id":"36ed6616-aa88-4653-a328-298d8318135b-1592","state":"SUCCESS"}
+OpenDJ: no entry for uid=jdoe
+[08:29:12] scimsync push
+directory: 2 HR-managed people, hub: 3 users
+delete     jdoe
+pushed 1 change(s)
+introspection after leaver: {"active":false}
+[08:29:15] Playwright: both logins must now fail
+
+Running 2 tests using 1 worker
+
+  ok 1 joiner-leaver.spec.ts:10:1 › SAML login for jdoe is denied (5.6s)
+  ok 2 joiner-leaver.spec.ts:26:1 › OIDC login for jdoe is denied (376ms)
+
+  2 passed (7.0s)
+[08:29:27] scimsync diff: no differences
+[08:29:27] RESULT: PASS (joiner and leaver)
+[08:29:27] ALL LAYERS PASSED

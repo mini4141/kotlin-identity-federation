@@ -18,3 +18,5 @@
 | 2026-12-18 | Metrics through the OpenTelemetry API (`hub.logins`, `hub.tokens.issued`, `hub.scim.duration`; `scimsync.operations` from Go) -> OTLP collector -> Prometheus exporter -> Grafana | One pipeline for Java agent and Go SDK |
 | 2026-12-18 | Grafana host port 3300 locally (3000 is taken on this PC) | Port clash |
 | 2026-12-18 | Playwright 1.65.1 | Matches the chromium-1255 build already installed, so no browser download |
+| 2026-12-18 | OpenAM data store DN cache off (`sun-idrepo-ldapv3-dncache-enabled=false`) and the identity caches off by JVM options | A leaver who rejoined could not sign in: OpenAM kept the deleted DN as missing (found on the second joiner-leaver run) |
+| 2026-12-18 | Dependency-Check runs in CI with `NVD_API_KEY` when the secret exists, otherwise with a 16 s NVD delay and a cached data folder; the job is `continue-on-error` | The keyless NVD API refused the first run (rate limit); no public mirror exists |

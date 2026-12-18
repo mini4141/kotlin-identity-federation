@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.alvie.idhub.ScimFilterTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T08:02:16.991Z" hostname="DESKTOP-LSTSC86" time="0.023">
+  <properties/>
+  <testcase name="parses userName eq and rejects anything else()" classname="dev.alvie.idhub.ScimFilterTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

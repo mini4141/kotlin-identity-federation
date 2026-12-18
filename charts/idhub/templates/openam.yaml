@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openam
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: openam } }
+  template:
+    metadata: { labels: { app: openam } }
+    spec:
+      hostAliases:
+        - ip: 127.0.0.1
+          hostnames: [openam.example.test]
+      containers:
+        - name: openam
+          image: {{ .Values.upstream.openam }}
+          env:
+            # identity cache off: a leaver who rejoins must not be served a stale "not found" profile
+            - { name: CATALINA_OPTS, value: "-server -Dcom.iplanet.services.configpath=/usr/openam/config -Dcom.sun.identity.configuration.directory=/usr/openam/config -Dcom.sun.identity.idm.cache.enabled=false -Dcom.iplanet.am.sdk.caching.enabled=false" }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /openam/isAlive.jsp, port: 8080 }, initialDelaySeconds: 30, periodSeconds: 10 }
+          resources: { requests: { cpu: 250m, memory: 1536Mi }, limits: { memory: 2Gi } }
+          volumeMounts: [{ name: config, mountPath: /usr/openam/config }]
+      volumes: [{ name: config, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: openam }
+spec:
+  clusterIP: {{ .Values.openamClusterIP }}
+  selector: { app: openam }
+  ports: [{ port: 8080 }]
+{{- if .Values.publicServices }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: openam-public }
+spec: { type: LoadBalancer, selector: { app: openam }, ports: [{ port: 8080 }] }
+{{- end }}

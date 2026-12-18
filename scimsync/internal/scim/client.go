@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -13,6 +14,11 @@ import (
 )
 
 const contentType = "application/scim+json"
+
+var (
+	errConflict = errors.New("conflict")
+	errNotFound = errors.New("not found")
+)
 
 // Client calls the hub with an HTTP client that already adds the OAuth bearer token.
 type Client struct {
@@ -65,7 +71,14 @@ func (c *Client) do(ctx context.Context, method, path string, body, out any) err
 	defer resp.Body.Close()
 	if resp.StatusCode >= 300 {
 		msg, _ := io.ReadAll(resp.Body)
-		return fmt.Errorf("%s %s: %d %s", method, path, resp.StatusCode, msg)
+		err := fmt.Errorf("%s %s: %d %s", method, path, resp.StatusCode, msg)
+		switch resp.StatusCode {
+		case http.StatusConflict:
+			return errors.Join(errConflict, err)
+		case http.StatusNotFound:
+			return errors.Join(errNotFound, err)
+		}
+		return err
 	}
 	if out != nil {
 		return json.NewDecoder(resp.Body).Decode(out)
@@ -95,6 +108,13 @@ func (c *Client) Create(ctx context.Context, p plan.Person) (string, error) {
 	}
 	var out user
 	err := c.do(ctx, http.MethodPost, "/Users", in, &out)
+	if errors.Is(err, errConflict) { // created by a concurrent run: look it up
+		var l list[user]
+		if err := c.do(ctx, http.MethodGet, "/Users?filter=userName%20eq%20%22"+p.UID+"%22", nil, &l); err != nil || len(l.Resources) == 0 {
+			return "", fmt.Errorf("user %s exists but cannot be read: %v", p.UID, err)
+		}
+		return l.Resources[0].ID, nil
+	}
 	return out.ID, err
 }
 
@@ -103,9 +123,12 @@ func (c *Client) Reactivate(ctx context.Context, id string) error {
 	return c.do(ctx, http.MethodPatch, "/Users/"+id, patch("replace", "active", true), nil)
 }
 
-// Delete removes a user.
+// Delete removes a user; a user that is already gone counts as deleted.
 func (c *Client) Delete(ctx context.Context, id string) error {
-	return c.do(ctx, http.MethodDelete, "/Users/"+id, nil, nil)
+	if err := c.do(ctx, http.MethodDelete, "/Users/"+id, nil, nil); err != nil && !errors.Is(err, errNotFound) {
+		return err
+	}
+	return nil
 }
 
 // EnsureGroup returns the id of the group with this name, creating it when missing.

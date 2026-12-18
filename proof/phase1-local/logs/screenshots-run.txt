@@ -1,0 +1,33 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 proof.spec.ts:10:1 › OpenAM console: realm, Groovy auth script and SAML entities (7.1s)
+  x  2 proof.spec.ts:26:1 › Grafana: logins per protocol and SCIM latency (408ms)
+  ok 3 proof.spec.ts:34:1 › Prometheus: brute-force alert firing (2.8s)
+
+
+  1) proof.spec.ts:26:1 › Grafana: logins per protocol and SCIM latency ────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3300/d/identity-hub/identity-hub?orgId=1&from=now-30m&to=now&theme=light
+    Call log:
+      - navigating to "http://127.0.0.1:3300/d/identity-hub/identity-hub?orgId=1&from=now-30m&to=now&theme=light", waiting until "load"
+
+
+      26 | test('Grafana: logins per protocol and SCIM latency', async ({ page }) => {
+      27 |   await page.setViewportSize({ width: 1600, height: 1100 });
+    > 28 |   await page.goto(`${GRAFANA}/d/identity-hub/identity-hub?orgId=1&from=now-30m&to=now&theme=light`);
+         |              ^
+      29 |   await expect(page.getByText('Successful logins by protocol')).toBeVisible({ timeout: 30_000 });
+      30 |   await page.waitForTimeout(8000);
+      31 |   await page.screenshot({ path: `${SHOTS}/${process.env.GRAFANA_SHOT ?? '04-grafana-logins'}.png`, fullPage: true });
+        at C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\2-kotlin-identity-federation\tests\e2e\proof.spec.ts:28:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\proof-Grafana-logins-per-protocol-and-SCIM-latency\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\proof-Grafana-logins-per-protocol-and-SCIM-latency\error-context.md
+
+  1 failed
+    proof.spec.ts:26:1 › Grafana: logins per protocol and SCIM latency ─────────────────────────────
+  2 passed (12.6s)

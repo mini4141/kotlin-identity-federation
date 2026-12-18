@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: opendj
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  serviceName: opendj
+  replicas: 1
+  selector: { matchLabels: { app: opendj } }
+  template:
+    metadata: { labels: { app: opendj } }
+    spec:
+      containers:
+        - name: opendj
+          image: {{ .Values.upstream.opendj }}
+          {{- include "idhub.secretEnv" . | nindent 10 }}
+          env:
+            - { name: BASE_DN, value: "dc=example,dc=com" }
+            - { name: ADD_BASE_ENTRY, value: "--addBaseEntry" }
+            - name: ROOT_PASSWORD
+              valueFrom: { secretKeyRef: { name: idhub-secrets, key: LDAP_PASSWORD } }
+          ports: [{ containerPort: 1389, name: ldap }]
+          readinessProbe: { tcpSocket: { port: 1389 }, initialDelaySeconds: 20, periodSeconds: 10 }
+          resources: { requests: { cpu: 100m, memory: 512Mi } }
+          volumeMounts:
+            - { name: data, mountPath: /opt/opendj/data }
+            {{- include "idhub.csiMount" . | nindent 12 }}
+      volumes:
+        - { name: data, emptyDir: {} }
+        {{- include "idhub.csiVolume" . | nindent 8 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: opendj }
+spec: { selector: { app: opendj }, ports: [{ port: 1389, name: ldap }] }

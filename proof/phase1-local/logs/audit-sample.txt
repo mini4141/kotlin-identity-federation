@@ -1,0 +1,29 @@
+              ts               |  actor   |      action      |      protocol      | outcome 
+-------------------------------+----------+------------------+--------------------+---------
+ 2026-12-18 08:32:30.734717+00 | asmith   | token            | authorization_code | success
+ 2026-12-18 08:32:30.502587+00 | asmith   | login            | ldap               | success
+ 2026-12-18 08:32:29.344947+00 | asmith   | token            | authorization_code | success
+ 2026-12-18 08:32:29.129268+00 | asmith   | login            | saml               | success
+ 2026-12-18 08:31:41.745241+00 | asmith   | login            | ldap               | failure
+ 2026-12-18 08:31:41.310507+00 | asmith   | login            | ldap               | failure
+ 2026-12-18 08:31:40.884894+00 | asmith   | login            | ldap               | failure
+ 2026-12-18 08:31:40.368351+00 | asmith   | login            | ldap               | failure
+ 2026-12-18 08:31:39.902224+00 | asmith   | login            | ldap               | failure
+ 2026-12-18 08:31:39.471601+00 | asmith   | login            | ldap               | failure
+ 2026-12-18 08:31:38.315867+00 | scimsync | scim.list_users  | scim               | success
+ 2026-12-18 08:31:38.277265+00 | scimsync | token            | client_credentials | success
+ 2026-12-18 08:31:35.394394+00 | jdoe     | login            | ldap               | failure
+ 2026-12-18 08:31:23.989192+00 | scimsync | scim.delete_user | scim               | success
+ 2026-12-18 08:31:23.839746+00 | scimsync | scim.list_groups | scim               | success
+ 2026-12-18 08:31:23.817977+00 | scimsync | scim.list_users  | scim               | success
+ 2026-12-18 08:31:23.769217+00 | scimsync | token            | client_credentials | success
+ 2026-12-18 08:31:17.871537+00 | jdoe     | token            | authorization_code | success
+ 2026-12-18 08:31:17.353911+00 | jdoe     | login            | ldap               | success
+ 2026-12-18 08:31:16.047047+00 | jdoe     | token            | authorization_code | success
+ 2026-12-18 08:31:15.946296+00 | jdoe     | login            | ldap               | success
+ 2026-12-18 08:31:14.838043+00 | jdoe     | token            | authorization_code | success
+ 2026-12-18 08:31:14.72002+00  | jdoe     | login            | saml               | success
+ 2026-12-18 08:31:07.720876+00 | scimsync | scim.patch_group | scim               | success
+ 2026-12-18 08:31:07.688978+00 | scimsync | scim.create_user | scim               | success
+(25 rows)
+

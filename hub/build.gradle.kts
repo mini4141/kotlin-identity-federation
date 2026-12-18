@@ -40,6 +40,11 @@ tasks.withType<Test> { useJUnitPlatform() }
 dependencyCheck {
     formats = listOf("HTML", "JSON")
     failBuildOnCVSS = 11.0f // report only; findings are triaged in docs/threat-model.md
+    nvd {
+        apiKey = System.getenv("NVD_API_KEY") ?: ""
+        delay = if (System.getenv("NVD_API_KEY").isNullOrBlank()) 16000 else 3500 // the keyless NVD API rate-limits hard
+        maxRetryCount = 30
+    }
 }
 
 tasks.bootJar { archiveFileName.set("hub.jar") }

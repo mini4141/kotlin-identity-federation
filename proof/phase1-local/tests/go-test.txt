@@ -1,0 +1,7 @@
+?   	github.com/alvie/kotlin-identity-federation/scimsync	[no test files]
+?   	github.com/alvie/kotlin-identity-federation/scimsync/internal/directory	[no test files]
+=== RUN   TestComputeJoinerLeaverAndReactivation
+--- PASS: TestComputeJoinerLeaverAndReactivation (0.00s)
+PASS
+ok  	github.com/alvie/kotlin-identity-federation/scimsync/internal/plan	(cached)
+?   	github.com/alvie/kotlin-identity-federation/scimsync/internal/scim	[no test files]

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: idhub
+description: Kotlin identity hub with OpenAM, OpenDJ, OpenIDM, a sample app and observability
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

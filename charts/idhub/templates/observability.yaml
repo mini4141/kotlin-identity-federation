@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: observability }
+data:
+  otel-collector.yaml: |
+{{ .Files.Get "files/observability/otel-collector.yaml" | indent 4 }}
+  prometheus.yml: |
+{{ .Files.Get "files/observability/prometheus.yml" | indent 4 }}
+  alerts.yml: |
+{{ .Files.Get "files/observability/alerts.yml" | indent 4 }}
+  datasource.yaml: |
+{{ .Files.Get "files/observability/grafana/provisioning/datasources/prometheus.yaml" | indent 4 }}
+  dashboards.yaml: |
+{{ .Files.Get "files/observability/grafana/provisioning/dashboards/default.yaml" | indent 4 }}
+  identity-hub.json: |
+{{ .Files.Get "files/observability/grafana/dashboards/identity-hub.json" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: otel-collector }
+spec:
+  selector: { matchLabels: { app: otel-collector } }
+  template:
+    metadata: { labels: { app: otel-collector } }
+    spec:
+      containers:
+        - name: otel-collector
+          image: {{ .Values.upstream.otelCollector }}
+          args: ["--config=/etc/otel/otel-collector.yaml"]
+          ports: [{ containerPort: 4318 }, { containerPort: 8889 }]
+          volumeMounts: [{ name: cfg, mountPath: /etc/otel }]
+      volumes: [{ name: cfg, configMap: { name: observability, items: [{ key: otel-collector.yaml, path: otel-collector.yaml }] } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: otel-collector }
+spec: { selector: { app: otel-collector }, ports: [{ port: 4318, name: otlp-http }, { port: 8889, name: metrics }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: prometheus }
+spec:
+  selector: { matchLabels: { app: prometheus } }
+  template:
+    metadata: { labels: { app: prometheus } }
+    spec:
+      containers:
+        - name: prometheus
+          image: {{ .Values.upstream.prometheus }}
+          args: ["--config.file=/etc/prometheus/prometheus.yml"]
+          ports: [{ containerPort: 9090 }]
+          volumeMounts: [{ name: cfg, mountPath: /etc/prometheus }]
+      volumes:
+        - name: cfg
+          configMap: { name: observability, items: [{ key: prometheus.yml, path: prometheus.yml }, { key: alerts.yml, path: alerts.yml }] }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: prometheus }
+spec: { selector: { app: prometheus }, ports: [{ port: 9090 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: grafana }
+spec:
+  selector: { matchLabels: { app: grafana } }
+  template:
+    metadata: { labels: { app: grafana } }
+    spec:
+      containers:
+        - name: grafana
+          image: {{ .Values.upstream.grafana }}
+          env:
+            - { name: GF_AUTH_ANONYMOUS_ENABLED, value: "true" }
+            - { name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer }
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: idhub-secrets, key: GRAFANA_ADMIN_PASSWORD } }
+          ports: [{ containerPort: 3000 }]
+          volumeMounts:
+            - { name: cfg, mountPath: /etc/grafana/provisioning/datasources/prometheus.yaml, subPath: datasource.yaml }
+            - { name: cfg, mountPath: /etc/grafana/provisioning/dashboards/default.yaml, subPath: dashboards.yaml }
+            - { name: cfg, mountPath: /var/lib/grafana/dashboards/identity-hub.json, subPath: identity-hub.json }
+            {{- include "idhub.csiMount" . | nindent 12 }}
+      volumes:
+        - { name: cfg, configMap: { name: observability } }
+        {{- include "idhub.csiVolume" . | nindent 8 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: grafana }
+spec: { selector: { app: grafana }, ports: [{ port: 3000 }] }

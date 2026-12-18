@@ -1,0 +1,8 @@
+hub	kif/hub:dev	Up 21 minutes (healthy)
+openam	openidentityplatform/openam:16.1.4	Up 5 minutes (healthy)
+opendj	openidentityplatform/opendj:5.2.1	Up About an hour (healthy)
+openidm	kif/openidm:dev	Up 51 minutes (healthy)
+otel-collector	otel/opentelemetry-collector-contrib:0.141.0	Up 51 minutes
+postgres	postgres:16.11-alpine	Up 51 minutes (healthy)
+prometheus	prom/prometheus:v3.8.0	Up 51 minutes
+sample-app	kif/sample-app:dev	Up 51 minutes (healthy)

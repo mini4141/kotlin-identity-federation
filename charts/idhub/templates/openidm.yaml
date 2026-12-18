@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: hr-csv }
+data:
+  employees.csv: |
+{{ .Files.Get "files/employees.csv" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openidm
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: openidm } }
+  template:
+    metadata: { labels: { app: openidm } }
+    spec:
+      initContainers:
+        - name: hr-file  # the CSV connector needs a writable folder; scripts copy updated files into it
+          image: {{ include "idhub.image" (dict "Values" .Values "name" "openidm") }}
+          command: [sh, -c, "cp /hr-seed/employees.csv /opt/openidm/hr/employees.csv"]
+          volumeMounts: [{ name: hr, mountPath: /opt/openidm/hr }, { name: hr-seed, mountPath: /hr-seed }]
+      containers:
+        - name: openidm
+          image: {{ include "idhub.image" (dict "Values" .Values "name" "openidm") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "idhub.secretEnv" . | nindent 10 }}
+          env: [{ name: LDAP_HOST, value: opendj }]
+          ports: [{ containerPort: 8080 }]
+          resources: { requests: { cpu: 100m, memory: 768Mi } }
+          volumeMounts:
+            - { name: hr, mountPath: /opt/openidm/hr }
+            {{- include "idhub.csiMount" . | nindent 12 }}
+      volumes:
+        - { name: hr, emptyDir: {} }
+        - { name: hr-seed, configMap: { name: hr-csv } }
+        {{- include "idhub.csiVolume" . | nindent 8 }}

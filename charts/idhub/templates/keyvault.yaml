@@ -1,0 +1,40 @@
+{{- if eq .Values.secrets.mode "keyvault" }}
+{{- $keys := list "LDAP_PASSWORD" "AM_ADMIN_PASSWORD" "AM_LDAP_PASSWORD" "PG_PASSWORD" "SAMPLE_APP_CLIENT_SECRET" "SCIMSYNC_CLIENT_SECRET" "REPORTING_CLIENT_SECRET" "HR_INITIAL_PASSWORD" "GRAFANA_ADMIN_PASSWORD" }}
+# Secrets live in Azure Key Vault; the CSI driver mounts them and syncs the env ones into the idhub-secrets Secret.
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: idhub-kv
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  provider: azure
+  parameters:
+    usePodIdentity: "false"
+    useVMManagedIdentity: "true"
+    userAssignedIdentityID: {{ .Values.secrets.keyVault.identityClientId | quote }}
+    keyvaultName: {{ .Values.secrets.keyVault.name | quote }}
+    tenantId: {{ .Values.secrets.keyVault.tenantId | quote }}
+    objects: |
+      array:
+      {{- range $keys }}
+        - |
+          objectName: {{ . | lower | replace "_" "-" }}
+          objectType: secret
+      {{- end }}
+        - |
+          objectName: signing-key-1
+          objectType: secret
+          objectAlias: signing-key-1.pem
+        - |
+          objectName: signing-key-2
+          objectType: secret
+          objectAlias: signing-key-2.pem
+  secretObjects:
+    - secretName: idhub-secrets
+      type: Opaque
+      data:
+      {{- range $keys }}
+        - { objectName: {{ . | lower | replace "_" "-" }}, key: {{ . }} }
+      {{- end }}
+{{- end }}

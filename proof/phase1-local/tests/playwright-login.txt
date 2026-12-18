@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 login.spec.ts:12:1 › SAML: OpenAM login ends with OIDC claims in the sample app (6.5s)
+  ok 2 login.spec.ts:27:1 › OIDC: hub form login (bind to OpenDJ) ends with the same claims (613ms)
+
+  2 passed (8.3s)
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="8.335104000000001">
+<testsuite name="login.spec.ts" timestamp="2026-12-18T08:28:44.879Z" hostname="" tests="2" failures="0" skipped="0" time="7.139" errors="0">
+<testcase name="SAML: OpenAM login ends with OIDC claims in the sample app" classname="login.spec.ts" time="6.526">
+</testcase>
+<testcase name="OIDC: hub form login (bind to OpenDJ) ends with the same claims" classname="login.spec.ts" time="0.613">
+</testcase>
+</testsuite>
+</testsuites>

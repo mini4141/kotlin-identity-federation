@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-app
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: sample-app } }
+  template:
+    metadata: { labels: { app: sample-app } }
+    spec:
+      containers:
+        - name: sample-app
+          image: {{ include "idhub.image" (dict "Values" .Values "name" "sample-app") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "idhub.secretEnv" . | nindent 10 }}
+          env:
+            - { name: HUB_PUBLIC_URL, value: {{ .Values.issuer | quote }} }
+            - { name: HUB_INTERNAL_URL, value: "http://hub:9000" }
+            - { name: OTEL_SERVICE_NAME, value: sample-app }
+            - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector:4318" }
+            - { name: OTEL_LOGS_EXPORTER, value: none }
+          ports: [{ containerPort: 8081 }]
+          startupProbe: { httpGet: { path: /healthz, port: 8081 }, periodSeconds: 5, failureThreshold: 60 }
+          resources: { requests: { cpu: 100m, memory: 384Mi }, limits: { memory: 768Mi } }
+          volumeMounts:
+            {{- include "idhub.csiMount" . | nindent 12 }}
+      volumes:
+        {{- include "idhub.csiVolume" . | nindent 8 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: sample-app }
+spec: { selector: { app: sample-app }, ports: [{ port: 8081 }] }
+{{- if .Values.publicServices }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: sample-app-public }
+spec: { type: LoadBalancer, selector: { app: sample-app }, ports: [{ port: 8081 }] }
+{{- end }}

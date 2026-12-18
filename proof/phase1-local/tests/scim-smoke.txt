@@ -1,0 +1,18 @@
+PASS 201 create user smoke.user
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-724486acab6b","userName":"smoke.user","displayName":"Smoke User","emails":[{"value":"smoke@example.test","primary":true}],"active":t
+PASS 200 get user by id
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-724486acab6b","userName":"smoke.user","displayName":"Smoke User","emails":[{"value":"smoke@example.test","primary":true}],"active":t
+PASS 200 filter userName eq
+     {"schemas":["urn:ietf:params:scim:api:messages:2.0:ListResponse"],"totalResults":1,"startIndex":1,"itemsPerPage":1,"Resources":[{"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-7244
+PASS 200 patch active=false
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"id":"ccd68045-c9f3-43f0-8ed2-724486acab6b","userName":"smoke.user","displayName":"Smoke User","emails":[{"value":"smoke@example.test","primary":true}],"active":f
+PASS 201 create group smoke-group with the user
+     {"schemas":["urn:ietf:params:scim:schemas:core:2.0:Group"],"id":"a5950770-c784-4ca1-a365-43bdb0938ea4","displayName":"smoke-group","members":[{"value":"ccd68045-c9f3-43f0-8ed2-724486acab6b","display":"smoke.user"}],"meta
+     OpenDJ: uniqueMember: uid=smoke.user,ou=people,dc=example,dc=com
+PASS 400 unsupported filter is rejected (invalidFilter)
+     {"status":"400","detail":"only 'userName eq \"value\"' filters are supported","scimType":"invalidFilter","schemas":["urn:ietf:params:scim:api:messages:2.0:Error"]}
+PASS 204 delete user
+PASS 404 deleted user is gone
+     {"status":"404","detail":"User ccd68045-c9f3-43f0-8ed2-724486acab6b not found","scimType":null,"schemas":["urn:ietf:params:scim:api:messages:2.0:Error"]}
+PASS 204 delete group
+RESULT: PASS

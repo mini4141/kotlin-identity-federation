@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.alvie.idhub.ScimServiceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T08:06:03.123Z" hostname="DESKTOP-LSTSC86" time="3.657">
+  <properties/>
+  <testcase name="deleting a user revokes its tokens and removes it from the directory group()" classname="dev.alvie.idhub.ScimServiceTest" time="3.657"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.alvie.idhub.ScimIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T08:05:52.608Z" hostname="DESKTOP-LSTSC86" time="3.967">
+  <properties/>
+  <testcase name="SCIM create writes the person to OpenDJ and delete removes it()" classname="dev.alvie.idhub.ScimIntegrationTest" time="3.967"/>
+  <system-out><![CDATA[15:02:17.642 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.alvie.idhub.ScimIntegrationTest]: ScimIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:02:17.870 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+15:02:17.882 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+15:02:18.083 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+15:02:18.843 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+15:02:20.091 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+15:02:20.096 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+15:02:20.142 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 15993 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+15:02:20.939 [Test worker] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling docker image: testcontainers/ryuk:0.12.0. Please be patient; this may take some time but only needs to be done once.
+15:02:21.764 [Test worker] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+15:02:24.293 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Starting to pull image
+15:02:24.433 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+15:02:26.701 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  2 pending,  1 downloaded,  0 extracted, (3 MB/? MB)
+15:02:26.707 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  1 pending,  2 downloaded,  0 extracted, (3 MB/? MB)
+15:02:27.422 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  1 pending,  2 downloaded,  1 extracted, (5 MB/? MB)
+15:02:28.006 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  1 pending,  2 downloaded,  2 extracted, (6 MB/? MB)
+15:02:28.693 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  3 downloaded,  2 extracted, (9 MB/10 MB)
+15:02:28.797 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  3 downloaded,  3 extracted, (9 MB/10 MB)
+15:02:28.808 [docker-java-stream--1931961954] INFO tc.testcontainers/ryuk:0.12.0 -- Pull complete. 3 layers, pulled in 4s (downloaded 9 MB at 2 MB/s)
+15:02:28.808 [Test worker] INFO tc.testcontainers/ryuk:0.12.0 -- Image testcontainers/ryuk:0.12.0 pull took PT7.868968S
+15:02:29.102 [Test worker] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+15:02:29.843 [Test worker] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 7af90756c1f377dbb91f1686da70336878bdd16853d2ebd46ce1f93736be2863
+15:02:30.843 [Test worker] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT1.7410369S
+15:02:30.862 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+15:02:30.862 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+15:02:30.864 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+15:02:31.629 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.alvie.idhub.HubApplication for test class dev.alvie.idhub.ScimIntegrationTest
+15:02:32.489 [Test worker] INFO tc.openidentityplatform/opendj:5.2.1 -- Creating container for image: openidentityplatform/opendj:5.2.1
+15:02:32.838 [Test worker] INFO tc.openidentityplatform/opendj:5.2.1 -- Container openidentityplatform/opendj:5.2.1 is starting: ceb4b947714d2b2278cb354362b396da4908d4eb58fdcbb0f820e797b56ca030
+15:05:17.433 [Test worker] INFO tc.openidentityplatform/opendj:5.2.1 -- Container openidentityplatform/opendj:5.2.1 started in PT2M44.9442633S
+15:05:17.434 [Test worker] INFO tc.postgres:16.11-alpine -- Creating container for image: postgres:16.11-alpine
+15:05:18.096 [Test worker] INFO tc.postgres:16.11-alpine -- Container postgres:16.11-alpine is starting: d70bd26bd0d4a877add4a2fdb46630dbd08b160442f1273d1d671e5f41a5e5ce
+15:05:26.348 [Test worker] INFO tc.postgres:16.11-alpine -- Container postgres:16.11-alpine started in PT8.914733S
+15:05:26.350 [Test worker] INFO tc.postgres:16.11-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:65112/test?loggerLevel=OFF)
+{"@timestamp":"2026-12-18T08:05:35.565497500Z","log":{"level":"INFO","logger":"dev.alvie.idhub.ScimIntegrationTest"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Starting ScimIntegrationTest using Java 21.0.9 with PID 16308 (started by ThinkPad in C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\2-kotlin-identity-federation\\hub)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:35.666044500Z","log":{"level":"INFO","logger":"dev.alvie.idhub.ScimIntegrationTest"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.444239700Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Database: jdbc:postgresql://localhost:65112/test?loggerLevel=OFF (PostgreSQL 16.11)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.521164700Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Schema history table \"public\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.527200100Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Successfully validated 3 migrations (execution time 00:00.034s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.557064600Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Creating Schema History table \"public\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.667403300Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Current version of schema \"public\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.696214300Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Migrating schema \"public\" to version \"1 - authorization server\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.775886100Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Migrating schema \"public\" to version \"2 - scim\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.836171200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Migrating schema \"public\" to version \"3 - audit\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:43.915729400Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Successfully applied 3 migrations to schema \"public\", now at version v3 (execution time 00:00.093s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:45.073054200Z","log":{"level":"INFO","logger":"org.springframework.security.config.annotation.authentication.configuration.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Global AuthenticationManager configured with AuthenticationProvider bean with name ldapLogin","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:45.431604600Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:45.490891100Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@28f3a218","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:45.495839900Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:47.125911100Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Exposing 2 endpoints beneath base path '/actuator'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:47.212806200Z","log":{"level":"INFO","logger":"org.opensaml.core.config.InitializationService"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Initializing OpenSAML using the Java Services API","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:50.125255600Z","log":{"level":"INFO","logger":"org.opensaml.xmlsec.algorithm.AlgorithmRegistry"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:50.133255300Z","log":{"level":"INFO","logger":"org.opensaml.xmlsec.algorithm.AlgorithmRegistry"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:50.158974500Z","log":{"level":"INFO","logger":"org.opensaml.xmlsec.algorithm.AlgorithmRegistry"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:51.784920300Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:51.785942900Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:51.790558700Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Completed initialization in 4 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:51.960154300Z","log":{"level":"INFO","logger":"dev.alvie.idhub.ScimIntegrationTest"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Started ScimIntegrationTest in 24.762 seconds (process running for 219.318)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-18T08:05:54.872342600Z","log":{"level":"WARN","logger":"org.springframework.web.servlet.handler.HandlerMappingIntrospector"},"process":{"pid":16308,"thread":{"name":"Test worker"}},"service":{"name":"hub","node":{}},"message":"Cache miss for REQUEST dispatch to '/scim/v2/Users' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\2-kotlin-identity-federation\.local\gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.17.8\f09415827a71be7ed621c7bd02550678f28bc81c\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

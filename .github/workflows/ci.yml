@@ -45,7 +45,9 @@ jobs:
 
   dependency-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
+    # Without an NVD API key the NVD download is slow and rate-limited; the job reports but never blocks a merge.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -56,6 +58,7 @@ jobs:
           key: dc-data-${{ github.run_id }}
           restore-keys: dc-data-
       - name: OWASP Dependency-Check (report only, triage in docs/threat-model.md)
+        env: { NVD_API_KEY: "${{ secrets.NVD_API_KEY }}" }
         run: ./gradlew --console=plain :hub:dependencyCheckAnalyze
       - uses: actions/upload-artifact@v4
         if: always()

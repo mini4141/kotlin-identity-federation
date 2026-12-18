@@ -42,7 +42,7 @@ ldap_search() { # ldap_search <filter> [attrs...]
 }
 
 scimsync() { # scimsync push|diff
-  if [ "$MODE" = compose ]; then dc run --rm -q scimsync "$1" 2>/dev/null
+  if [ "$MODE" = compose ]; then dc run --rm -T scimsync "$1" 2>/dev/null
   else
     local job="scimsync-$1-$(date +%s)"
     kc create job "$job" --from=cronjob/scimsync >/dev/null

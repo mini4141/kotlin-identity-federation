@@ -56,6 +56,9 @@ cd "$BIN"
 rm -f pwd.txt; umask 077; printf '%s' "$AM_ADMIN_PASSWORD" > pwd.txt; chmod 400 pwd.txt
 ssoadm() { ./ssoadm "$@" --adminid amadmin --password-file pwd.txt; }
 
+# The data store's DN cache keeps a deleted user's DN as missing, so a leaver who rejoins could not sign in.
+ssoadm update-datastore -e / -m OpenDJ -a sun-idrepo-ldapv3-dncache-enabled=false >/dev/null
+
 TOKEN=$(curl -sf -X POST -H 'Content-Type: application/json' -H 'X-OpenAM-Username: amadmin' \
   -H "X-OpenAM-Password: $AM_ADMIN_PASSWORD" -d '{}' "$AM/json/authenticate?authIndexType=service&authIndexValue=adminconsoleservice" | sed -E 's/.*"tokenId":"([^"]+)".*/\1/')
 

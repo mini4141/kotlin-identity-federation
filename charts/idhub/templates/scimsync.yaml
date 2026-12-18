@@ -1,0 +1,33 @@
+# Provisioning from OpenDJ to the hub every few minutes; scripts also start one-off Jobs from this CronJob.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scimsync
+  labels:
+    {{- include "idhub.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.scimsync.schedule | quote }}
+  suspend: {{ .Values.scimsync.suspend }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: scimsync
+              image: {{ include "idhub.image" (dict "Values" .Values "name" "scimsync") }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args: [push]
+              {{- include "idhub.secretEnv" . | nindent 14 }}
+              env:
+                - { name: HUB_URL, value: "http://hub:9000" }
+                - { name: LDAP_URL, value: "ldap://opendj:1389" }
+                - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector:4318" }
+              volumeMounts:
+                {{- include "idhub.csiMount" . | nindent 16 }}
+          volumes:
+            {{- include "idhub.csiVolume" . | nindent 12 }}

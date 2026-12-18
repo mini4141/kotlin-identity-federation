@@ -1,0 +1,8 @@
+attempt 1 -> /login?error
+attempt 2 -> /login?error
+attempt 3 -> /login?error
+attempt 4 -> /login?error
+attempt 5 -> /login?error
+attempt 6 -> /login?error
+[08:29:40] waiting for BruteForceLoginFailures in Prometheus
+[08:29:50] alert firing: "summary":"7.200432025921556 failed ldap logins in one minute"

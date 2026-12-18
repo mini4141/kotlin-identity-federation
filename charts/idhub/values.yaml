@@ -1,0 +1,27 @@
+image:
+  registry: kif          # "kif" with `kind load` locally, the ACR login server on AKS
+  tag: dev
+  pullPolicy: IfNotPresent
+issuer: http://hub.example.test:9000
+appUrl: http://app.example.test:8081
+# Public LoadBalancer services for hub, sample app and OpenAM (AKS). On kind use kubectl port-forward.
+publicServices: false
+# Fixed ClusterIP of the OpenAM service, so pods can map openam.example.test to it (inside the service CIDR)
+openamClusterIP: 10.96.100.100
+secrets:
+  mode: kubernetes       # kubernetes: Secrets idhub-secrets and idhub-signing-keys exist; keyvault: Azure Key Vault CSI
+  keyVault: { name: "", tenantId: "", identityClientId: "" }
+postgres:
+  external: false        # true on AKS: Azure Database for PostgreSQL Flexible Server
+  host: postgres
+  sslmode: disable
+scimsync:
+  schedule: "*/2 * * * *"
+  suspend: false
+upstream:
+  openam: openidentityplatform/openam:16.1.4
+  opendj: openidentityplatform/opendj:5.2.1
+  postgres: postgres:16.11-alpine
+  otelCollector: otel/opentelemetry-collector-contrib:0.141.0
+  prometheus: prom/prometheus:v3.8.0
+  grafana: grafana/grafana:12.3.0

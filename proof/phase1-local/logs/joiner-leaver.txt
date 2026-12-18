@@ -1,0 +1,39 @@
+[08:28:53] == joiner: add jdoe to hr/employees.csv
+[08:28:53] OpenIDM reconcile (CSV -> OpenDJ): {"_id":"36ed6616-aa88-4653-a328-298d8318135b-1556","state":"SUCCESS"}
+dn: uid=jdoe,ou=people,dc=example,dc=com
+cn: Jane Doe
+employeeNumber: 1003
+mail: jane.doe@example.test
+[08:28:56] scimsync push (OpenDJ -> hub over SCIM 2.0)
+directory: 3 HR-managed people, hub: 2 users
+create     jdoe (employeeNumber 1003)
+pushed 1 change(s)
+[08:28:59] Playwright: SAML and OIDC logins for jdoe
+
+Running 2 tests using 1 worker
+
+  ok 1 joiner-leaver.spec.ts:10:1 › SAML login for jdoe is allowed (3.2s)
+  ok 2 joiner-leaver.spec.ts:26:1 › OIDC login for jdoe is allowed (640ms)
+
+  2 passed (4.9s)
+[08:29:07] authorization code + PKCE for jdoe (curl)
+{"access_token":"<jwt>","refresh_token":"<redacted>","scope":"openid profile email","id_token":"<jwt>","token_type":"Bearer","expires_in":899}
+introspection: {"active":true,"sub":"jdoe","iss":"http://hub.example.test:9000","preferred_username":"jdoe","aud":["sample-app"],"nbf":1797582548,"idp":"opendj-ldap","scope":"openid profile email","na
+[08:29:09] == leaver: remove jdoe from hr/employees.csv
+[08:29:09] OpenIDM reconcile: {"_id":"36ed6616-aa88-4653-a328-298d8318135b-1592","state":"SUCCESS"}
+OpenDJ: no entry for uid=jdoe
+[08:29:12] scimsync push
+directory: 2 HR-managed people, hub: 3 users
+delete     jdoe
+pushed 1 change(s)
+introspection after leaver: {"active":false}
+[08:29:15] Playwright: both logins must now fail
+
+Running 2 tests using 1 worker
+
+  ok 1 joiner-leaver.spec.ts:10:1 › SAML login for jdoe is denied (5.6s)
+  ok 2 joiner-leaver.spec.ts:26:1 › OIDC login for jdoe is denied (376ms)
+
+  2 passed (7.0s)
+[08:29:27] scimsync diff: no differences
+[08:29:27] RESULT: PASS (joiner and leaver)

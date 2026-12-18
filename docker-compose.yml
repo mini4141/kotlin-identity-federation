@@ -37,6 +37,9 @@ services:
         aliases: [openam.example.test]
     ports: ["127.0.0.1:8080:8080"]
     mem_limit: 2g
+    environment:
+      # identity cache off: a leaver who rejoins must not be served a stale "not found" profile
+      CATALINA_OPTS: "-server -Dcom.iplanet.services.configpath=/usr/openam/config -Dcom.sun.identity.configuration.directory=/usr/openam/config -Dcom.sun.identity.idm.cache.enabled=false -Dcom.iplanet.am.sdk.caching.enabled=false"
     volumes: [amdata:/usr/openam/config]
     depends_on:
       opendj: { condition: service_healthy }
@@ -104,14 +107,14 @@ services:
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.141.0
     command: ["--config=/etc/otel/config.yaml"]
-    volumes: ["./observability/otel-collector.yaml:/etc/otel/config.yaml:ro"]
+    volumes: ["./charts/idhub/files/observability/otel-collector.yaml:/etc/otel/config.yaml:ro"]
     ports: ["127.0.0.1:4318:4318"]
 
   prometheus:
     image: prom/prometheus:v3.8.0
     volumes:
-      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./charts/idhub/files/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./charts/idhub/files/observability/alerts.yml:/etc/prometheus/alerts.yml:ro
     ports: ["127.0.0.1:9090:9090"]
 
   grafana:
@@ -121,8 +124,8 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
     volumes:
-      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./charts/idhub/files/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./charts/idhub/files/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports: ["127.0.0.1:3300:3000"]
 
 volumes:

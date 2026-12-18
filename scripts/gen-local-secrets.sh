@@ -16,4 +16,5 @@ if [ "${ROTATE:-0}" = 1 ]; then
   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out ".local/keys/signing-key-$n.pem" 2>/dev/null
   echo "added signing-key-$n.pem"
 fi
+chmod 644 .local/keys/*.pem # dev-only keys, read by the non-root hub container
 echo ".local/ ready ($(ls .local/keys | wc -l) signing key(s))"
