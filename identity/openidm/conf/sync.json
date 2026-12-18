@@ -1,0 +1,41 @@
+{
+  "mappings": [
+    {
+      "name": "hr_ldap",
+      "source": "system/hr/account",
+      "target": "system/ldap/account",
+      "correlationQuery": {
+        "type": "groovy",
+        "source": "[ '_queryFilter' : 'uid eq \"' + source.uid.toLowerCase() + '\"' ]"
+      },
+      "onCreate": {
+        "type": "groovy",
+        "file": "hr/onCreate.groovy"
+      },
+      "properties": [
+        { "source": "uid", "target": "dn", "transform": { "type": "groovy", "file": "hr/dn.groovy" } },
+        { "source": "uid", "target": "uid", "transform": { "type": "groovy", "source": "source.toLowerCase()" } },
+        { "source": "", "target": "cn", "transform": { "type": "groovy", "file": "hr/displayName.groovy" } },
+        { "source": "firstName", "target": "givenName" },
+        { "source": "lastName", "target": "sn" },
+        { "source": "", "target": "mail", "transform": { "type": "groovy", "file": "hr/mail.groovy" } },
+        { "source": "employeeNumber", "target": "employeeNumber" }
+      ],
+      "policies": [
+        { "situation": "CONFIRMED", "action": "UPDATE" },
+        { "situation": "FOUND", "action": "UPDATE" },
+        { "situation": "ABSENT", "action": "CREATE" },
+        { "situation": "AMBIGUOUS", "action": "EXCEPTION" },
+        { "situation": "MISSING", "action": "CREATE" },
+        { "situation": "SOURCE_MISSING", "action": "DELETE" },
+        { "situation": "UNQUALIFIED", "action": "DELETE" },
+        { "situation": "UNASSIGNED", "action": "IGNORE" },
+        { "situation": "LINK_ONLY", "action": "IGNORE" },
+        { "situation": "TARGET_IGNORED", "action": "IGNORE" },
+        { "situation": "SOURCE_IGNORED", "action": "IGNORE" },
+        { "situation": "ALL_GONE", "action": "IGNORE" },
+        { "situation": "FOUND_ALREADY_LINKED", "action": "EXCEPTION" }
+      ]
+    }
+  ]
+}

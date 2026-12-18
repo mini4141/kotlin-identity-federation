@@ -1,0 +1,3 @@
+uid,firstName,lastName,email,employeeNumber,department
+asmith,Alice,Smith,alice.smith@example.test,1001,Engineering
+bwong,Ben,Wong,ben.wong@example.test,1002,Finance

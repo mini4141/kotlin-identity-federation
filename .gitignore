@@ -1,0 +1,17 @@
+.local/
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl.bak
+kubeconfig*
+*.pem
+*.key
+build/
+.gradle/
+node_modules/
+test-results/
+playwright-report/
+scimsync/scimsync
+scimsync/scimsync.exe
+.gitlab-ci-local/

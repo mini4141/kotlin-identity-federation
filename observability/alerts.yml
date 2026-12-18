@@ -1,0 +1,8 @@
+groups:
+  - name: identity
+    rules:
+      - alert: BruteForceLoginFailures
+        expr: sum by (protocol) (increase(hub_logins_total{outcome="failure"}[1m])) >= 5
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $value }} failed {{ $labels.protocol }} logins in one minute"

@@ -1,0 +1,84 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  kotlin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: gradle }
+      - name: Build, unit and Testcontainers tests
+        run: ./gradlew --console=plain build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: junit, path: "hub/build/test-results/test/*.xml" }
+
+  go:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: scimsync } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.23", cache-dependency-path: scimsync/go.sum }
+      - run: go vet ./...
+      - run: go test -v ./...
+
+  images-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: gradle }
+      - name: Build images
+        run: bash scripts/build.sh
+      - name: Trivy image scan (HIGH, CRITICAL)
+        run: |
+          for i in hub sample-app openidm scimsync; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.76.2 image \
+              --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --no-progress kif/$i:dev | tee -a trivy.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: trivy, path: trivy.txt }
+
+  dependency-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: gradle }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle/dependency-check-data
+          key: dc-data-${{ github.run_id }}
+          restore-keys: dc-data-
+      - name: OWASP Dependency-Check (report only, triage in docs/threat-model.md)
+        run: ./gradlew --console=plain :hub:dependencyCheckAnalyze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dependency-check, path: hub/build/reports/dependency-check-report.* }
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: gradle }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Start the stack (compose) and load demo data
+        run: bash scripts/dev-up.sh
+      - name: Playwright browsers
+        working-directory: tests/e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: SAML and OIDC logins, then joiner-leaver
+        run: |
+          (cd tests/e2e && E2E_PASSWORD=$(grep ^HR_INITIAL_PASSWORD= ../../.local/.env | cut -d= -f2) npx playwright test login.spec.ts)
+          bash scripts/joiner-leaver.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose --env-file .local/.env logs --tail=200

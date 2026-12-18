@@ -1,0 +1,35 @@
+server:
+  port: 9000
+  forward-headers-strategy: none
+spring:
+  application.name: hub
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55433/idhub}
+    username: ${DB_USER:idhub}
+    password: ${PG_PASSWORD:}
+  flyway.enabled: true
+  ldap:
+    urls: ${LDAP_URL:ldap://localhost:1389}
+    base: dc=example,dc=com
+    username: cn=Directory Manager
+    password: ${LDAP_PASSWORD:}
+logging:
+  structured.format.console: ecs
+  level:
+    org.springframework.security.saml2: INFO
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+hub:
+  issuer: ${HUB_ISSUER:http://hub.example.test:9000}
+  signing-keys-dir: ${SIGNING_KEYS_DIR:../.local/keys}
+  saml:
+    idp-metadata-url: ${SAML_IDP_METADATA_URL:http://openam.example.test:8080/openam/saml2/jsp/exportmetadata.jsp?entityid=http://openam.example.test:8080/openam}
+  clients:
+    sample-app:
+      secret: ${SAMPLE_APP_CLIENT_SECRET:}
+      redirect-uri: ${SAMPLE_APP_REDIRECT_URI:http://app.example.test:8081/login/oauth2/code/hub}
+    scimsync:
+      secret: ${SCIMSYNC_CLIENT_SECRET:}
+    reporting-service:
+      secret: ${REPORTING_CLIENT_SECRET:}

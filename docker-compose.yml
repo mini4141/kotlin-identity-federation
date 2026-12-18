@@ -1,0 +1,131 @@
+# Local stack. Project name "kif" labels every container, network and volume for exact cleanup.
+# Browsers reach the apps as *.example.test (Playwright maps them to 127.0.0.1), the same names as on AKS.
+name: kif
+
+x-env: &env
+  env_file: [.local/.env]
+
+services:
+  postgres:
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_DB: idhub
+      POSTGRES_USER: idhub
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    ports: ["127.0.0.1:55433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idhub"]
+      interval: 5s
+      retries: 20
+
+  opendj:
+    image: openidentityplatform/opendj:5.2.1
+    hostname: opendj
+    environment:
+      BASE_DN: dc=example,dc=com
+      ADD_BASE_ENTRY: --addBaseEntry
+      ROOT_PASSWORD: ${LDAP_PASSWORD}
+    ports: ["127.0.0.1:1389:1389"]
+    volumes: [djdata:/opt/opendj/data]
+
+  openam:
+    image: openidentityplatform/openam:16.1.4
+    hostname: openam.example.test
+    networks:
+      default:
+        aliases: [openam.example.test]
+    ports: ["127.0.0.1:8080:8080"]
+    mem_limit: 2g
+    volumes: [amdata:/usr/openam/config]
+    depends_on:
+      opendj: { condition: service_healthy }
+
+  openidm:
+    build: identity/openidm
+    image: kif/openidm:dev
+    <<: *env
+    environment:
+      LDAP_HOST: opendj
+    ports: ["127.0.0.1:8090:8080"]
+    volumes: ["./hr:/opt/openidm/hr"]
+    depends_on:
+      opendj: { condition: service_healthy }
+
+  hub:
+    build: { context: ., dockerfile: hub/Dockerfile }
+    image: kif/hub:dev
+    <<: *env
+    environment:
+      HUB_ISSUER: http://hub.example.test:9000
+      DB_URL: jdbc:postgresql://postgres:5432/idhub
+      DB_USER: idhub
+      LDAP_URL: ldap://opendj:1389
+      SAML_IDP_METADATA_URL: http://openam.example.test:8080/openam/saml2/jsp/exportmetadata.jsp?entityid=http://openam.example.test:8080/openam
+      SIGNING_KEYS_DIR: /keys
+      SAMPLE_APP_REDIRECT_URI: http://app.example.test:8081/login/oauth2/code/hub
+      OTEL_SERVICE_NAME: hub
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_METRIC_EXPORT_INTERVAL: "5000"
+      OTEL_LOGS_EXPORTER: none
+    networks:
+      default:
+        aliases: [hub.example.test]
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: ["./.local/keys:/keys:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      opendj: { condition: service_healthy }
+
+  sample-app:
+    build: { context: ., dockerfile: sample-app/Dockerfile }
+    image: kif/sample-app:dev
+    <<: *env
+    environment:
+      HUB_PUBLIC_URL: http://hub.example.test:9000
+      HUB_INTERNAL_URL: http://hub:9000
+      OTEL_SERVICE_NAME: sample-app
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_LOGS_EXPORTER: none
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on: [hub]
+
+  scimsync:
+    build: scimsync
+    image: kif/scimsync:dev
+    <<: *env
+    profiles: [tools]
+    environment:
+      HUB_URL: http://hub:9000
+      LDAP_URL: ldap://opendj:1389
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    command: ["push"]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.141.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes: ["./observability/otel-collector.yaml:/etc/otel/config.yaml:ro"]
+    ports: ["127.0.0.1:4318:4318"]
+
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3300:3000"]
+
+volumes:
+  pgdata:
+  djdata:
+  amdata:
