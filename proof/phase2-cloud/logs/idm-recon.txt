@@ -1,0 +1,80 @@
+# POST recon?_action=recon&mapping=hr_ldap
+Defaulted container "openidm" out of: openidm, hr-file (init)
+{"_id":"497fdd21-79d6-4a48-b30a-6aa4ef1fafec-194","state":"SUCCESS"}
+# last reconciliations (summary)
+Defaulted container "openidm" out of: openidm, hr-file (init)
+"mapping":"hr_ldap"
+"state":"FAILED"
+"CONFIRMED":0
+"ABSENT":0
+"SOURCE_MISSING":0
+"started":"2026-12-18T10:15:00.053Z"
+"ended":"2026-12-18T10:15:00.340Z"
+"mapping":"hr_ldap"
+"state":"SUCCESS"
+"CONFIRMED":0
+"ABSENT":2
+"SOURCE_MISSING":0
+"started":"2026-12-18T10:16:00.002Z"
+"ended":"2026-12-18T10:16:00.623Z"
+"mapping":"hr_ldap"
+"state":"SUCCESS"
+"CONFIRMED":2
+"ABSENT":0
+"SOURCE_MISSING":0
+"started":"2026-12-18T10:16:04.381Z"
+"ended":"2026-12-18T10:16:04.436Z"
+"mapping":"hr_ldap"
+"state":"SUCCESS"
+"CONFIRMED":2
+"ABSENT":1
+"SOURCE_MISSING":0
+"started":"2026-12-18T10:16:37.289Z"
+"ended":"2026-12-18T10:16:37.423Z"
+"mapping":"hr_ldap"
+"state":"SUCCESS"
+"CONFIRMED":3
+"ABSENT":0
+"SOURCE_MISSING":0
+"started":"2026-12-18T10:17:00.003Z"
+"ended":"2026-12-18T10:17:00.141Z"
+"mapping":"hr_ldap"
+"state":"SUCCESS"
+"CONFIRMED":2
+"ABSENT":0
+"SOURCE_MISSING":1
+
+# OpenDJ ou=people after reconcile (HR-managed entries carry employeeNumber)
+dn: uid=asmith,ou=people,dc=example,dc=com
+cn: Alice Smith
+employeeNumber: 1001
+mail: alice.smith@example.test
+
+dn: uid=bwong,ou=people,dc=example,dc=com
+cn: Ben Wong
+employeeNumber: 1002
+mail: ben.wong@example.test
+
+# OpenDJ ou=groups (written by the hub over SCIM)
+dn: cn=employees,ou=groups,dc=example,dc=com
+uniqueMember: uid=asmith,ou=people,dc=example,dc=com
+uniqueMember: uid=bwong,ou=people,dc=example,dc=com
+
+dn: cn=hub-users,ou=groups,dc=example,dc=com
+uniqueMember: uid=asmith,ou=people,dc=example,dc=com
+uniqueMember: uid=bwong,ou=people,dc=example,dc=com
+
+# Groovy transforms used by the mapping
+## identity/openidm/script/hr/displayName.groovy
+// Display name from the HR row: "First Last", trimmed
+[source.firstName, source.lastName].findAll { it }.join(" ").trim()
+## identity/openidm/script/hr/dn.groovy
+// HR uid -> OpenDJ entry DN under ou=people
+"uid=" + source.toLowerCase() + ",ou=people,dc=example,dc=com"
+## identity/openidm/script/hr/mail.groovy
+// Mail from HR when present, else <uid>@example.test, always lower case
+(source.email ?: source.uid + "@example.test").toLowerCase()
+## identity/openidm/script/hr/onCreate.groovy
+// New directory entries get the demo initial password from the environment (never stored in the repo)
+target.userPassword = System.getenv("HR_INITIAL_PASSWORD")
+target.objectClass = ["top", "person", "organizationalPerson", "inetOrgPerson"]

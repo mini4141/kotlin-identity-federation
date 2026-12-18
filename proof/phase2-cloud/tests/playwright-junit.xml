@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="4.765262000000001">
+<testsuite name="login.spec.ts" timestamp="2026-12-18T10:23:59.209Z" hostname="" tests="2" failures="0" skipped="0" time="3.472" errors="0">
+<testcase name="SAML: OpenAM login ends with OIDC claims in the sample app" classname="login.spec.ts" time="2.629">
+</testcase>
+<testcase name="OIDC: hub form login (bind to OpenDJ) ends with the same claims" classname="login.spec.ts" time="0.843">
+</testcase>
+</testsuite>
+</testsuites>

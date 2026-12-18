@@ -12,7 +12,7 @@ tf apply -input=false -auto-approve
 ACR=$(tf output -raw acr_login_server); ACR_NAME=$(tf output -raw acr_name)
 KV=$(tf output -raw key_vault_name); TENANT=$(tf output -raw tenant_id); KVID=$(tf output -raw kv_identity_client_id)
 PG=$(tf output -raw pg_fqdn)
-az aks get-credentials --subscription "$SUB" -g "$RG" -n "$(tf output -raw aks_name)" --file "$(cygpath -m "$KUBECONFIG" 2>/dev/null || echo "$KUBECONFIG")" --overwrite-existing >/dev/null
+az aks get-credentials --subscription "$SUB" -g "$RG" -n "$(tf output -raw aks_name)" --file "$KUBECONFIG" --overwrite-existing >/dev/null
 az acr login --subscription "$SUB" -n "$ACR_NAME" >/dev/null
 TAG=$(git rev-parse --short HEAD)
 for i in hub sample-app openidm scimsync; do docker tag "kif/$i:dev" "$ACR/$i:$TAG"; docker push -q "$ACR/$i:$TAG"; done

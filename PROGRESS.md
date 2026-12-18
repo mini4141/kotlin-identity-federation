@@ -12,6 +12,8 @@ Recorded 2026-12-18 before any build, on drive C:
 - kind clusters: none
 - Caches: Gradle (`GRADLE_USER_HOME`), Go (`GOMODCACHE`, `GOCACHE`) and npm (`npm_config_cache`) point into the gitignored `.local/` folder, so the global caches do not grow. Playwright uses the already installed chromium-1255 (`@playwright/test` 1.65.1).
 
+Cloud window: started 2026-12-18T10:00:01Z (first terraform apply), destroyed and verified 2026-12-18T10:47:20Z (47 min)
+
 ## Requirement coverage (SPECS §2)
 
 - [x] JVM and Kotlin services
@@ -44,13 +46,14 @@ Recorded 2026-12-18 before any build, on drive C:
 
 ## Phase 2: cloud (SPECS §10)
 
-- [ ] `screenshots/01-cloud-claims.png`, `02-cloud-grafana.png`
-- [ ] `logs/cloud-joiner-leaver.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-claims.png`, `02-cloud-grafana.png`
+- [x] `logs/cloud-joiner-leaver.txt`, `resources.txt` (plus SCIM smoke, token flows, Log Analytics, audit from Azure PostgreSQL)
+- Cloud result: full proof. Fixes inside the window: Helm needed a Windows-style `KUBECONFIG` path; Container Insights needed a data collection rule
 
 ## Phase 3: destroy (SPECS §11)
 
-- [ ] `destroy.sh`, `verify-destroyed.sh` exit 0, `proof/phase3-destroy/verify-destroyed.txt`
+- [x] `destroy.sh`, `verify-destroyed.sh` exit 0, `proof/phase3-destroy/verify-destroyed.txt`
 
 ## Phase 4: write-up
 
-- [ ] `docs/PORTFOLIO.md`, `README.md`
+- [x] `docs/PORTFOLIO.md`, `README.md`

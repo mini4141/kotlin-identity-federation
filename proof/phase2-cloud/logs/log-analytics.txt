@@ -1,0 +1,29 @@
+# Log Analytics (Container Insights, data collection rule dcr-kif-ci) queries on the AKS workspace, 2026-12-18T10:36:30Z
+
+## log lines per container in namespace kif
+ContainerName | lines
+otel-collector | 67
+openam | 13
+scimsync | 8
+grafana | 3
+
+## pods seen by KubePodInventory
+Name | PodStatus
+grafana-77b897c86c-fq7xs | Running
+hub-84fcc5865d-k4bgq | Running
+openam-65bf7cfd56-jgjp2 | Running
+opendj-0 | Running
+openidm-7bb6cc7f76-7b8rb | Running
+otel-collector-849946f7d5-bxrg6 | Running
+prometheus-98d859fcb-fc5n7 | Running
+sample-app-59cbdc499c-6jdwm | Running
+scimsync-29959814-fcnrf | Failed
+scimsync-29959814-khfn6 | Failed
+scimsync-29959828-477t6 | Succeeded
+scimsync-29959830-x27rz | Succeeded
+scimsync-29959832-4j87q | Succeeded
+scimsync-29959834-6zdd6 | Succeeded
+scimsync-29959826-lvnwq | Succeeded
+
+## hub structured log lines (ECS JSON) from ContainerLogV2
+TimeGenerated | logger | msg

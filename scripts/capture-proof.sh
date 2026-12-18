@@ -24,10 +24,10 @@ if [ "$PHASE" = phase1 ]; then
 else
   bash scripts/joiner-leaver.sh 2>&1 | redact | tee "$L/cloud-joiner-leaver.txt"
   bash scripts/scim-smoke.sh 2>&1 | tee "$L/cloud-scim-smoke.txt"
-  (cd tests/e2e && E2E_PASSWORD="$HR_INITIAL_PASSWORD" JUNIT_FILE="$(pwd)/test-results/junit-cloud.xml" \
-    npx playwright test login.spec.ts joiner-leaver.spec.ts --reporter=list,junit 2>&1 || true) > /dev/null
-  (cd tests/e2e && E2E_PASSWORD="$HR_INITIAL_PASSWORD" JUNIT_FILE="$(pwd)/test-results/junit-cloud.xml" SCREENSHOT_DIR="$S" SHOT_PREFIX=cloud- \
-    npx playwright test login.spec.ts --reporter=list,junit) | tee "$DIR/tests/playwright-cloud.txt"
+  (cd tests/e2e && E2E_PASSWORD="$HR_INITIAL_PASSWORD" JUNIT_FILE="test-results/junit-cloud.xml" \
+    npx playwright test login.spec.ts joiner-leaver.spec.ts 2>&1 || true) > /dev/null
+  (cd tests/e2e && E2E_PASSWORD="$HR_INITIAL_PASSWORD" JUNIT_FILE="test-results/junit-cloud.xml" SCREENSHOT_DIR="$S" SHOT_PREFIX=cloud- \
+    npx playwright test login.spec.ts) | tee "$DIR/tests/playwright-cloud.txt"
   cp tests/e2e/test-results/junit-cloud.xml "$DIR/tests/playwright-junit.xml"
 fi
 

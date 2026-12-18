@@ -28,3 +28,29 @@ Every file comes from a script (`scripts/capture-proof.sh`, `scripts/kind-helm.s
 | `phase1-local/screenshots/03-openam-console.png`, `03b-openam-saml-entities.png` | OpenAM console: the Groovy auth script `hr-only`; the hosted IdP and the hub as a remote SP |
 | `phase1-local/screenshots/04-grafana-logins.png` | Grafana: logins per protocol, failures, tokens per grant, SCIM latency |
 | `phase1-local/screenshots/05-failed-login-alert.png` | Prometheus: the brute-force alert firing |
+
+## Phase 2: cloud (Azure, southeastasia)
+
+| Artifact | What it proves |
+|---|---|
+| `phase2-cloud/logs/cloud-joiner-leaver.txt` | Headline on AKS: OpenIDM -> OpenDJ -> scimsync Job -> SAML and OIDC logins, then leaver: entry deleted, account deleted, introspection `active:false`, both logins refused |
+| `phase2-cloud/logs/cloud-scim-smoke.txt` | SCIM 2.0 smoke against the AKS hub (PostgreSQL Flexible Server behind it) |
+| `phase2-cloud/tests/playwright-cloud.txt`, `playwright-junit.xml` | Playwright SAML and OIDC logins against the public LoadBalancers |
+| `phase2-cloud/logs/token-flows.txt`, `oidc-discovery.json`, `jwks.json` | OIDC flows in the cloud; JWKS serves both keys read from Key Vault through the CSI driver |
+| `phase2-cloud/logs/idm-recon.txt` | OpenIDM reconciliation inside the cluster and the OpenDJ entries it produced |
+| `phase2-cloud/logs/audit-sample.txt` | Audit rows read from Azure Database for PostgreSQL (private access, queried from a pod) |
+| `phase2-cloud/logs/brute-force.txt` | The brute-force alert fires on AKS |
+| `phase2-cloud/logs/log-analytics.txt` | Container Insights in Log Analytics: log lines per container, pod inventory |
+| `phase2-cloud/logs/hub-log-sample.txt` | Hub log lines from the pod |
+| `phase2-cloud/resources.txt` | Resource list, AKS add-ons (Key Vault CSI, monitoring), PostgreSQL private access, Key Vault secret names, ACR repositories, pods, services, SecretProviderClass, Helm release |
+| `phase2-cloud/screenshots/01-cloud-claims.png` | Sample app claims after a SAML login on AKS |
+| `phase2-cloud/screenshots/02-cloud-grafana.png` | Grafana on AKS: logins per protocol, failures, tokens, SCIM latency |
+| `phase2-cloud/screenshots/cloud-03-openam-console.png`, `cloud-03b-openam-saml-entities.png`, `cloud-05-failed-login-alert.png` | OpenAM console (Groovy script, SAML entities) and the Prometheus alert on AKS |
+| `phase2-cloud/screenshots/00-*.png`, `01-*.png`, `02-saml-login.png` | Hub sign-in, claims after LDAP and SAML login, OpenAM login page, on AKS |
+
+## Phase 3: destroy
+
+| Artifact | What it proves |
+|---|---|
+| `phase3-destroy/destroy.txt` | `scripts/destroy.sh`: Helm uninstall, LoadBalancers deleted, ACR emptied, `terraform destroy`, Key Vault purged |
+| `phase3-destroy/verify-destroyed.txt` | `scripts/verify-destroyed.sh` exit 0: no resource group, AKS, PostgreSQL, ACR, Key Vault (also soft-deleted), node resource group, public IPs, disks or workspace left |

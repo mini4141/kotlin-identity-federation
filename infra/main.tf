@@ -225,3 +225,38 @@ output "tenant_id" { value = data.azurerm_client_config.me.tenant_id }
 output "kv_identity_client_id" { value = azurerm_kubernetes_cluster.aks.key_vault_secrets_provider[0].secret_identity[0].client_id }
 output "pg_fqdn" { value = azurerm_postgresql_flexible_server.pg.fqdn }
 output "law_name" { value = azurerm_log_analytics_workspace.law.name }
+
+# Container Insights with managed-identity auth needs a data collection rule bound to the cluster
+resource "azurerm_monitor_data_collection_rule" "ci" {
+  name                = "dcr-kif-ci"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = var.location
+  tags                = local.tags
+
+  destinations {
+    log_analytics {
+      name                  = "law"
+      workspace_resource_id = azurerm_log_analytics_workspace.law.id
+    }
+  }
+  data_flow {
+    streams      = ["Microsoft-ContainerLogV2", "Microsoft-KubePodInventory", "Microsoft-KubeEvents"]
+    destinations = ["law"]
+  }
+  data_sources {
+    extension {
+      name           = "ContainerInsightsExtension"
+      extension_name = "ContainerInsights"
+      streams        = ["Microsoft-ContainerLogV2", "Microsoft-KubePodInventory", "Microsoft-KubeEvents"]
+      extension_json = jsonencode({
+        dataCollectionSettings = { interval = "1m", namespaceFilteringMode = "Include", namespaces = ["kif"], enableContainerLogV2 = true }
+      })
+    }
+  }
+}
+
+resource "azurerm_monitor_data_collection_rule_association" "ci" {
+  name                    = "ContainerInsightsExtension"
+  target_resource_id      = azurerm_kubernetes_cluster.aks.id
+  data_collection_rule_id = azurerm_monitor_data_collection_rule.ci.id
+}

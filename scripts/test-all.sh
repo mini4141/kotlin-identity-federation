@@ -18,7 +18,7 @@ step "SCIM 2.0 conformance smoke"
 bash scripts/scim-smoke.sh | tee "$OUT/scim-smoke.txt"
 
 step "Playwright: SAML and OIDC logins"
-(cd tests/e2e && E2E_PASSWORD="$HR_INITIAL_PASSWORD" JUNIT_FILE="$(pwd)/test-results/junit-login.xml" npx playwright test login.spec.ts --reporter=list,junit) \
+(cd tests/e2e && E2E_PASSWORD="$HR_INITIAL_PASSWORD" JUNIT_FILE="test-results/junit-login.xml" npx playwright test login.spec.ts) \
   | tee "$OUT/playwright-login.txt"
 cp tests/e2e/test-results/junit-login.xml "$OUT/playwright-junit.xml" 2>/dev/null || true
 

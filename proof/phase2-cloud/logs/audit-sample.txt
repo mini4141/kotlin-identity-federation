@@ -1,0 +1,30 @@
+              ts               |       actor       |      action       |      protocol      | outcome 
+-------------------------------+-------------------+-------------------+--------------------+---------
+ 2026-12-18 10:24:19.805473+00 | asmith            | login             | ldap               | failure
+ 2026-12-18 10:24:19.3184+00   | asmith            | login             | ldap               | failure
+ 2026-12-18 10:24:18.837956+00 | asmith            | login             | ldap               | failure
+ 2026-12-18 10:24:18.360469+00 | asmith            | login             | ldap               | failure
+ 2026-12-18 10:24:17.82539+00  | asmith            | login             | ldap               | failure
+ 2026-12-18 10:24:17.244783+00 | asmith            | login             | ldap               | failure
+ 2026-12-18 10:24:09.112753+00 | asmith            | token             | authorization_code | success
+ 2026-12-18 10:24:08.629425+00 | asmith            | login             | ldap               | success
+ 2026-12-18 10:24:07.262152+00 | reporting-service | token             | client_credentials | success
+ 2026-12-18 10:24:05.418993+00 | asmith            | token             | authorization_code | success
+ 2026-12-18 10:24:05.287686+00 | asmith            | login             | ldap               | success
+ 2026-12-18 10:24:04.335995+00 | asmith            | token             | authorization_code | success
+ 2026-12-18 10:24:04.206342+00 | asmith            | login             | saml               | success
+ 2026-12-18 10:24:01.436936+00 | scimsync          | scim.list_users   | scim               | success
+ 2026-12-18 10:24:01.424971+00 | scimsync          | token             | client_credentials | success
+ 2026-12-18 10:23:27.074192+00 | jdoe              | login             | ldap               | failure
+ 2026-12-18 10:22:41.780272+00 | asmith            | token             | authorization_code | success
+ 2026-12-18 10:22:41.652109+00 | asmith            | login             | ldap               | success
+ 2026-12-18 10:22:40.822695+00 | asmith            | token             | authorization_code | success
+ 2026-12-18 10:22:40.692546+00 | asmith            | login             | saml               | success
+ 2026-12-18 10:22:33.932207+00 | scimsync          | scim.delete_group | scim               | success
+ 2026-12-18 10:22:33.564165+00 | scimsync          | scim.get_user     | scim               | failure
+ 2026-12-18 10:22:33.271407+00 | scimsync          | scim.delete_user  | scim               | success
+ 2026-12-18 10:22:32.917032+00 | scimsync          | scim.list_users   | scim               | failure
+ 2026-12-18 10:22:30.362881+00 | scimsync          | scim.create_group | scim               | success
+(25 rows)
+
+pod "psql-audit" deleted from kif namespace

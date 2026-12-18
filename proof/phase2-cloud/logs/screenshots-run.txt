@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 proof.spec.ts:10:1 › OpenAM console: realm, Groovy auth script and SAML entities (8.8s)
+  ok 2 proof.spec.ts:26:1 › Grafana: logins per protocol and SCIM latency (18.8s)
+  ok 3 proof.spec.ts:34:1 › Prometheus: brute-force alert firing (3.6s)
+
+  3 passed (32.2s)

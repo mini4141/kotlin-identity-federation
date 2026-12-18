@@ -1,0 +1,72 @@
+# Deployed Azure resources (2026-12-18T10:25:45Z), resource group rg-kotlin-identity-federation, region southeastasia
+
+## az resource list
+Name                                             Location
+-----------------------------------------------  -------------
+acrkif2f00o                                      southeastasia
+kif.private.postgres.database.azure.com          global
+vnet-kif                                         southeastasia
+law-kif-2f00o                                    southeastasia
+kif.private.postgres.database.azure.com/pg-link  global
+aks-kif                                          southeastasia
+pg-kif-2f00o                                     southeastasia
+kv-kif-2f00o                                     southeastasia
+
+## AKS
+k8s: '1.36'
+keyVaultCsi: true
+mode: overlay
+monitoring: true
+network: azure
+nodes: 2
+vmSize: Standard_FX2ms_v2
+
+## PostgreSQL Flexible Server (private access)
+backupDays: 7
+delegatedSubnet: true
+ha: Disabled
+publicAccess: Disabled
+sku: Standard_D2ds_v4
+version: '16'
+
+## Key Vault secret names (values never printed)
+am-admin-password am-ldap-password grafana-admin-password hr-initial-password ldap-password pg-password reporting-client-secret sample-app-client-secret scimsync-client-secret signing-key-1 signing-key-2 
+
+## ACR repositories
+hub openidm sample-app scimsync 
+
+## kubectl get pods,svc -n kif
+NAME                                  READY   STATUS      RESTARTS   AGE     IP             NODE                             NOMINATED NODE   READINESS GATES
+pod/grafana-77b897c86c-fq7xs          1/1     Running     0          12m     10.244.1.100   aks-system-73027729-vmss000000   <none>           <none>
+pod/hub-84fcc5865d-k4bgq              1/1     Running     0          12m     10.244.0.126   aks-system-73027729-vmss000001   <none>           <none>
+pod/openam-65bf7cfd56-jgjp2           1/1     Running     0          12m     10.244.1.38    aks-system-73027729-vmss000000   <none>           <none>
+pod/opendj-0                          1/1     Running     0          12m     10.244.0.120   aks-system-73027729-vmss000001   <none>           <none>
+pod/openidm-7bb6cc7f76-7b8rb          1/1     Running     0          12m     10.244.0.76    aks-system-73027729-vmss000001   <none>           <none>
+pod/otel-collector-849946f7d5-bxrg6   1/1     Running     0          12m     10.244.0.38    aks-system-73027729-vmss000001   <none>           <none>
+pod/prometheus-98d859fcb-fc5n7        1/1     Running     0          12m     10.244.1.105   aks-system-73027729-vmss000000   <none>           <none>
+pod/sample-app-59cbdc499c-6jdwm       1/1     Running     0          12m     10.244.1.79    aks-system-73027729-vmss000000   <none>           <none>
+pod/scimsync-29959814-fcnrf           0/1     Error       0          11m     10.244.1.247   aks-system-73027729-vmss000000   <none>           <none>
+pod/scimsync-29959814-khfn6           0/1     Error       0          12m     10.244.1.171   aks-system-73027729-vmss000000   <none>           <none>
+pod/scimsync-29959824-tttpc           0/1     Completed   0          2m12s   10.244.1.57    aks-system-73027729-vmss000000   <none>           <none>
+pod/scimsync-29959826-lvnwq           0/1     Completed   0          12s     10.244.1.65    aks-system-73027729-vmss000000   <none>           <none>
+
+NAME                        TYPE           CLUSTER-IP     EXTERNAL-IP      PORT(S)             AGE   SELECTOR
+service/grafana             ClusterIP      10.0.219.35    <none>           3000/TCP            12m   app=grafana
+service/hub                 ClusterIP      10.0.224.32    <none>           9000/TCP            12m   app=hub
+service/hub-public          LoadBalancer   10.0.98.93     20.205.149.144   9000:31206/TCP      12m   app=hub
+service/openam              ClusterIP      10.0.100.100   <none>           8080/TCP            12m   app=openam
+service/openam-public       LoadBalancer   10.0.251.124   57.155.49.63     8080:31023/TCP      12m   app=openam
+service/opendj              ClusterIP      10.0.120.202   <none>           1389/TCP            12m   app=opendj
+service/otel-collector      ClusterIP      10.0.194.83    <none>           4318/TCP,8889/TCP   12m   app=otel-collector
+service/prometheus          ClusterIP      10.0.101.252   <none>           9090/TCP            12m   app=prometheus
+service/sample-app          ClusterIP      10.0.75.201    <none>           8081/TCP            12m   app=sample-app
+service/sample-app-public   LoadBalancer   10.0.209.240   57.158.169.4     8081:31463/TCP      12m   app=sample-app
+
+## SecretProviderClass and synced Secret
+NAME            TYPE     DATA   AGE
+idhub-secrets   Opaque   9      12m
+Error from server (NotFound): secretproviderclasses.secrets-store.csi.x-k8s.io "idhub-secrets" not found
+
+## helm list
+NAME 	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART      	APP VERSION
+idhub	kif      	1       	2026-12-18 17:13:31.0371713 +0700 +07	deployed	idhub-0.1.0	0.1.0      

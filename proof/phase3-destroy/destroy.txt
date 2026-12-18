@@ -1,0 +1,910 @@
+release "idhub" uninstalled
+No resources found
+data.azurerm_client_config.me: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD0wNGIwNzc5NS04ZGRiLTQ2MWEtYmJlZS0wMmY5ZTFiZjdiNDY7b2JqZWN0SWQ9NDI4MTg2NWQtMmViOS00NTg3LTg1YmMtZmUzZmU4ZmE1YTRlO3N1YnNjcmlwdGlvbklkPTQ2YTE4NjEzLTA5YzgtNGMyOC1iMjE1LTk4MDg0ZDM2MjQ5Mjt0ZW5hbnRJZD1hYWRiMTQ2YS1jZWY4LTQ1ZTktYjYxNi04OTRjNGU4YTYzZDg=]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # azurerm_container_registry.acr will be destroyed
+  - resource "azurerm_container_registry" "acr" {
+      - admin_enabled                                = false -> null
+      - anonymous_pull_enabled                       = false -> null
+      - azuread_authentication_as_arm_policy_enabled = true -> null
+      - data_endpoint_enabled                        = false -> null
+      - data_endpoint_host_names                     = [] -> null
+      - encryption                                   = [] -> null
+      - export_policy_enabled                        = true -> null
+      - id                                           = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerRegistry/registries/acrkif2f00o" -> null
+      - location                                     = "southeastasia" -> null
+      - login_server                                 = "acrkif2f00o.azurecr.io" -> null
+      - name                                         = "acrkif2f00o" -> null
+      - network_rule_bypass_for_tasks_enabled        = false -> null
+      - network_rule_bypass_option                   = "AzureServices" -> null
+      - network_rule_set                             = [] -> null
+      - public_network_access_enabled                = true -> null
+      - quarantine_policy_enabled                    = false -> null
+      - resource_group_name                          = "rg-kotlin-identity-federation" -> null
+      - retention_policy_in_days                     = 0 -> null
+      - role_assignment_mode                         = "LegacyRegistryPermissions" -> null
+      - sku                                          = "Basic" -> null
+      - tags                                         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - trust_policy_enabled                         = false -> null
+      - zone_redundancy_enabled                      = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault.kv will be destroyed
+  - resource "azurerm_key_vault" "kv" {
+      - access_policy                   = [
+          - {
+              - certificate_permissions = []
+              - key_permissions         = []
+              - object_id               = "4281865d-2eb9-4587-85bc-fe3fe8fa5a4e"
+              - secret_permissions      = [
+                  - "Get",
+                  - "List",
+                  - "Set",
+                  - "Delete",
+                  - "Purge",
+                  - "Recover",
+                ]
+              - storage_permissions     = []
+              - tenant_id               = "aadb146a-cef8-45e9-b616-894c4e8a63d8"
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - certificate_permissions = []
+              - key_permissions         = []
+              - object_id               = "d285fc9a-503a-4fcd-b51e-a1acbbabaaa7"
+              - secret_permissions      = [
+                  - "Get",
+                ]
+              - storage_permissions     = []
+              - tenant_id               = "aadb146a-cef8-45e9-b616-894c4e8a63d8"
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - enable_rbac_authorization       = false -> null
+      - enabled_for_deployment          = false -> null
+      - enabled_for_disk_encryption     = false -> null
+      - enabled_for_template_deployment = false -> null
+      - id                              = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - location                        = "southeastasia" -> null
+      - name                            = "kv-kif-2f00o" -> null
+      - public_network_access_enabled   = true -> null
+      - purge_protection_enabled        = false -> null
+      - rbac_authorization_enabled      = false -> null
+      - resource_group_name             = "rg-kotlin-identity-federation" -> null
+      - sku_name                        = "standard" -> null
+      - soft_delete_retention_days      = 7 -> null
+      - tags                            = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - tenant_id                       = "aadb146a-cef8-45e9-b616-894c4e8a63d8" -> null
+      - vault_uri                       = "https://kv-kif-2f00o.vault.azure.net/" -> null
+
+      - network_acls {
+          - bypass                     = "AzureServices" -> null
+          - default_action             = "Allow" -> null
+          - ip_rules                   = [] -> null
+          - virtual_network_subnet_ids = [] -> null
+        }
+    }
+
+  # azurerm_key_vault_secret.env["AM_ADMIN_PASSWORD"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/am-admin-password/f5af12f1ecb94a1d88bea4eab3cd005f" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "am-admin-password" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/am-admin-password/versions/f5af12f1ecb94a1d88bea4eab3cd005f" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/am-admin-password" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "f5af12f1ecb94a1d88bea4eab3cd005f" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/am-admin-password" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["AM_LDAP_PASSWORD"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/am-ldap-password/fe51918c633d472d8ad406e266f71919" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "am-ldap-password" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/am-ldap-password/versions/fe51918c633d472d8ad406e266f71919" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/am-ldap-password" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "fe51918c633d472d8ad406e266f71919" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/am-ldap-password" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["GRAFANA_ADMIN_PASSWORD"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/grafana-admin-password/2d0791c45d3a4bddb8e33c8f08019358" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "grafana-admin-password" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/grafana-admin-password/versions/2d0791c45d3a4bddb8e33c8f08019358" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/grafana-admin-password" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "2d0791c45d3a4bddb8e33c8f08019358" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/grafana-admin-password" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["HR_INITIAL_PASSWORD"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/hr-initial-password/af144c5917924cd69d9bb84bf1828434" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "hr-initial-password" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/hr-initial-password/versions/af144c5917924cd69d9bb84bf1828434" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/hr-initial-password" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "af144c5917924cd69d9bb84bf1828434" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/hr-initial-password" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["LDAP_PASSWORD"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/ldap-password/0ed7695cdf5745a496019fcd7bc9c8f9" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "ldap-password" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/ldap-password/versions/0ed7695cdf5745a496019fcd7bc9c8f9" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/ldap-password" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "0ed7695cdf5745a496019fcd7bc9c8f9" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/ldap-password" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["PG_PASSWORD"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/pg-password/4209c4bc12b343e8907640e822ea55ff" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "pg-password" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/pg-password/versions/4209c4bc12b343e8907640e822ea55ff" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/pg-password" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "4209c4bc12b343e8907640e822ea55ff" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/pg-password" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["REPORTING_CLIENT_SECRET"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/reporting-client-secret/492715231d6b493cbc452645e5b504c6" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "reporting-client-secret" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/reporting-client-secret/versions/492715231d6b493cbc452645e5b504c6" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/reporting-client-secret" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "492715231d6b493cbc452645e5b504c6" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/reporting-client-secret" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["SAMPLE_APP_CLIENT_SECRET"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/sample-app-client-secret/e6c1aae04adb444a815adccf87cdbcbd" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "sample-app-client-secret" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/sample-app-client-secret/versions/e6c1aae04adb444a815adccf87cdbcbd" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/sample-app-client-secret" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "e6c1aae04adb444a815adccf87cdbcbd" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/sample-app-client-secret" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.env["SCIMSYNC_CLIENT_SECRET"] will be destroyed
+  - resource "azurerm_key_vault_secret" "env" {
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/scimsync-client-secret/84891d105bd049a8801a88728e1d68f6" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "scimsync-client-secret" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/scimsync-client-secret/versions/84891d105bd049a8801a88728e1d68f6" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/scimsync-client-secret" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "84891d105bd049a8801a88728e1d68f6" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/scimsync-client-secret" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.signing["signing-key-1"] will be destroyed
+  - resource "azurerm_key_vault_secret" "signing" {
+      - content_type            = "application/x-pem-file" -> null
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/signing-key-1/aceaa63b60494d91ab5d806bdee46ee4" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "signing-key-1" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/signing-key-1/versions/aceaa63b60494d91ab5d806bdee46ee4" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/signing-key-1" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "aceaa63b60494d91ab5d806bdee46ee4" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/signing-key-1" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault_secret.signing["signing-key-2"] will be destroyed
+  - resource "azurerm_key_vault_secret" "signing" {
+      - content_type            = "application/x-pem-file" -> null
+      - id                      = "https://kv-kif-2f00o.vault.azure.net/secrets/signing-key-2/5f8c198605c542dda0b2943d56df5dc9" -> null
+      - key_vault_id            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o" -> null
+      - name                    = "signing-key-2" -> null
+      - resource_id             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/signing-key-2/versions/5f8c198605c542dda0b2943d56df5dc9" -> null
+      - resource_versionless_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o/secrets/signing-key-2" -> null
+      - tags                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "5f8c198605c542dda0b2943d56df5dc9" -> null
+      - versionless_id          = "https://kv-kif-2f00o.vault.azure.net/secrets/signing-key-2" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_kubernetes_cluster.aks will be destroyed
+  - resource "azurerm_kubernetes_cluster" "aks" {
+      - ai_toolchain_operator_enabled       = false -> null
+      - azure_policy_enabled                = false -> null
+      - cost_analysis_enabled               = false -> null
+      - current_kubernetes_version          = "1.36.6" -> null
+      - custom_ca_trust_certificates_base64 = [] -> null
+      - dns_prefix                          = "kif-2f00o" -> null
+      - fqdn                                = "kif-2f00o-ow6tf113.hcp.southeastasia.azmk8s.io" -> null
+      - http_application_routing_enabled    = false -> null
+      - id                                  = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerService/managedClusters/aks-kif" -> null
+      - kube_admin_config                   = (sensitive value) -> null
+      - kube_config                         = (sensitive value) -> null
+      - kube_config_raw                     = (sensitive value) -> null
+      - kubernetes_version                  = "1.36" -> null
+      - local_account_disabled              = false -> null
+      - location                            = "southeastasia" -> null
+      - name                                = "aks-kif" -> null
+      - node_os_upgrade_channel             = "NodeImage" -> null
+      - node_resource_group                 = "MC_rg-kotlin-identity-federation_aks-kif_southeastasia" -> null
+      - node_resource_group_id              = "/subscriptions/<sub>/resourceGroups/MC_rg-kotlin-identity-federation_aks-kif_southeastasia" -> null
+      - oidc_issuer_enabled                 = true -> null
+      - oidc_issuer_url                     = "https://southeastasia.oic.prod-aks.azure.com/aadb146a-cef8-45e9-b616-894c4e8a63d8/c0f82f2b-ac12-4db5-9928-d7250783811b/" -> null
+      - open_service_mesh_enabled           = false -> null
+      - portal_fqdn                         = "kif-2f00o-ow6tf113.portal.hcp.southeastasia.azmk8s.io" -> null
+      - private_cluster_enabled             = false -> null
+      - private_cluster_public_fqdn_enabled = false -> null
+      - resource_group_name                 = "rg-kotlin-identity-federation" -> null
+      - role_based_access_control_enabled   = true -> null
+      - run_command_enabled                 = true -> null
+      - sku_tier                            = "Free" -> null
+      - support_plan                        = "KubernetesOfficial" -> null
+      - tags                                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - workload_identity_enabled           = false -> null
+        # (8 unchanged attributes hidden)
+
+      - bootstrap_profile {
+          - artifact_source       = "Direct" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - default_node_pool {
+          - auto_scaling_enabled          = false -> null
+          - fips_enabled                  = false -> null
+          - host_encryption_enabled       = false -> null
+          - kubelet_disk_type             = "OS" -> null
+          - max_count                     = 0 -> null
+          - max_pods                      = 250 -> null
+          - min_count                     = 0 -> null
+          - name                          = "system" -> null
+          - node_count                    = 2 -> null
+          - node_labels                   = {} -> null
+          - node_public_ip_enabled        = false -> null
+          - only_critical_addons_enabled  = false -> null
+          - orchestrator_version          = "1.36" -> null
+          - os_disk_size_gb               = 64 -> null
+          - os_disk_type                  = "Managed" -> null
+          - os_sku                        = "Ubuntu" -> null
+          - scale_down_mode               = "Delete" -> null
+          - tags                          = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "kotlin-identity-federation"
+            } -> null
+          - type                          = "VirtualMachineScaleSets" -> null
+          - ultra_ssd_enabled             = false -> null
+          - vm_size                       = "Standard_FX2ms_v2" -> null
+          - vnet_subnet_id                = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-aks" -> null
+          - zones                         = [] -> null
+            # (10 unchanged attributes hidden)
+
+          - upgrade_settings {
+              - drain_timeout_in_minutes      = 0 -> null
+              - max_surge                     = "10%" -> null
+              - node_soak_duration_in_minutes = 0 -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - identity {
+          - identity_ids = [] -> null
+          - principal_id = "c32dc11f-7a35-4fcf-bd6f-82d17b5b4246" -> null
+          - tenant_id    = "aadb146a-cef8-45e9-b616-894c4e8a63d8" -> null
+          - type         = "SystemAssigned" -> null
+        }
+
+      - key_vault_secrets_provider {
+          - secret_identity          = [
+              - {
+                  - client_id                 = "4d27414b-12ec-4e4f-8002-f70f840c8965"
+                  - object_id                 = "d285fc9a-503a-4fcd-b51e-a1acbbabaaa7"
+                  - user_assigned_identity_id = "/subscriptions/<sub>/resourcegroups/MC_rg-kotlin-identity-federation_aks-kif_southeastasia/providers/Microsoft.ManagedIdentity/userAssignedIdentities/azurekeyvaultsecretsprovider-aks-kif"
+                },
+            ] -> null
+          - secret_rotation_enabled  = false -> null
+          - secret_rotation_interval = "2m" -> null
+        }
+
+      - kubelet_identity {
+          - client_id                 = "e50c4891-45f5-4af4-aaff-a71f9c5d47b8" -> null
+          - object_id                 = "5085f042-5473-4436-99cb-cdca1b5cb243" -> null
+          - user_assigned_identity_id = "/subscriptions/<sub>/resourceGroups/MC_rg-kotlin-identity-federation_aks-kif_southeastasia/providers/Microsoft.ManagedIdentity/userAssignedIdentities/aks-kif-agentpool" -> null
+        }
+
+      - network_profile {
+          - dns_service_ip      = "10.0.0.10" -> null
+          - ip_versions         = [
+              - "IPv4",
+            ] -> null
+          - load_balancer_sku   = "standard" -> null
+          - network_data_plane  = "azure" -> null
+          - network_plugin      = "azure" -> null
+          - network_plugin_mode = "overlay" -> null
+          - outbound_type       = "loadBalancer" -> null
+          - pod_cidr            = "10.244.0.0/16" -> null
+          - pod_cidrs           = [
+              - "10.244.0.0/16",
+            ] -> null
+          - service_cidr        = "10.0.0.0/16" -> null
+          - service_cidrs       = [
+              - "10.0.0.0/16",
+            ] -> null
+            # (2 unchanged attributes hidden)
+
+          - load_balancer_profile {
+              - backend_pool_type           = "NodeIPConfiguration" -> null
+              - effective_outbound_ips      = [
+                  - "/subscriptions/<sub>/resourceGroups/MC_rg-kotlin-identity-federation_aks-kif_southeastasia/providers/Microsoft.Network/publicIPAddresses/7bdc9b83-3d52-454c-a178-865bf8084bb1",
+                ] -> null
+              - idle_timeout_in_minutes     = 0 -> null
+              - managed_outbound_ip_count   = 1 -> null
+              - managed_outbound_ipv6_count = 0 -> null
+              - outbound_ip_address_ids     = [] -> null
+              - outbound_ip_prefix_ids      = [] -> null
+              - outbound_ports_allocated    = 0 -> null
+            }
+        }
+
+      - node_provisioning_profile {
+          - mode               = "Manual" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - oms_agent {
+          - log_analytics_workspace_id      = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.OperationalInsights/workspaces/law-kif-2f00o" -> null
+          - msi_auth_for_monitoring_enabled = true -> null
+          - oms_agent_identity              = [] -> null
+        }
+
+      - windows_profile {
+          - admin_username = "azureuser" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # azurerm_log_analytics_workspace.law will be destroyed
+  - resource "azurerm_log_analytics_workspace" "law" {
+      - allow_resource_only_permissions         = true -> null
+      - cmk_for_query_forced                    = false -> null
+      - daily_quota_gb                          = 1 -> null
+      - id                                      = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.OperationalInsights/workspaces/law-kif-2f00o" -> null
+      - immediate_data_purge_on_30_days_enabled = false -> null
+      - internet_ingestion_enabled              = true -> null
+      - internet_query_enabled                  = true -> null
+      - local_authentication_disabled           = false -> null
+      - local_authentication_enabled            = true -> null
+      - location                                = "southeastasia" -> null
+      - name                                    = "law-kif-2f00o" -> null
+      - primary_shared_key                      = (sensitive value) -> null
+      - resource_group_name                     = "rg-kotlin-identity-federation" -> null
+      - retention_in_days                       = 30 -> null
+      - secondary_shared_key                    = (sensitive value) -> null
+      - sku                                     = "PerGB2018" -> null
+      - tags                                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - workspace_id                            = "7fd47352-db81-4f18-ad5a-160c43dd064c" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_monitor_data_collection_rule.ci will be destroyed
+  - resource "azurerm_monitor_data_collection_rule" "ci" {
+      - id                          = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Insights/dataCollectionRules/dcr-kif-ci" -> null
+      - immutable_id                = "dcr-ab3ce82ac3d14597827b8539d42508ca" -> null
+      - location                    = "southeastasia" -> null
+      - name                        = "dcr-kif-ci" -> null
+      - resource_group_name         = "rg-kotlin-identity-federation" -> null
+      - tags                        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - data_flow {
+          - destinations       = [
+              - "law",
+            ] -> null
+          - streams            = [
+              - "Microsoft-ContainerLogV2",
+              - "Microsoft-KubePodInventory",
+              - "Microsoft-KubeEvents",
+            ] -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - data_sources {
+          - extension {
+              - extension_json     = jsonencode(
+                    {
+                      - dataCollectionSettings = {
+                          - enableContainerLogV2   = true
+                          - interval               = "1m"
+                          - namespaceFilteringMode = "Include"
+                          - namespaces             = [
+                              - "kif",
+                            ]
+                        }
+                    }
+                ) -> null
+              - extension_name     = "ContainerInsights" -> null
+              - input_data_sources = [] -> null
+              - name               = "ContainerInsightsExtension" -> null
+              - streams            = [
+                  - "Microsoft-ContainerLogV2",
+                  - "Microsoft-KubePodInventory",
+                  - "Microsoft-KubeEvents",
+                ] -> null
+            }
+        }
+
+      - destinations {
+          - log_analytics {
+              - name                  = "law" -> null
+              - workspace_resource_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.OperationalInsights/workspaces/law-kif-2f00o" -> null
+            }
+        }
+    }
+
+  # azurerm_monitor_data_collection_rule_association.ci will be destroyed
+  - resource "azurerm_monitor_data_collection_rule_association" "ci" {
+      - data_collection_rule_id     = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Insights/dataCollectionRules/dcr-kif-ci" -> null
+      - id                          = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerService/managedClusters/aks-kif/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsExtension" -> null
+      - name                        = "ContainerInsightsExtension" -> null
+      - target_resource_id          = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerService/managedClusters/aks-kif" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_postgresql_flexible_server.pg will be destroyed
+  - resource "azurerm_postgresql_flexible_server" "pg" {
+      - administrator_login               = "idhub" -> null
+      - administrator_password            = (sensitive value) -> null
+      - administrator_password_wo         = (write-only attribute) -> null
+      - administrator_password_wo_version = 0 -> null
+      - auto_grow_enabled                 = false -> null
+      - backup_retention_days             = 7 -> null
+      - delegated_subnet_id               = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-pg" -> null
+      - fqdn                              = "pg-kif-2f00o.postgres.database.azure.com" -> null
+      - geo_redundant_backup_enabled      = false -> null
+      - id                                = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-kif-2f00o" -> null
+      - location                          = "southeastasia" -> null
+      - name                              = "pg-kif-2f00o" -> null
+      - private_dns_zone_id               = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/privateDnsZones/kif.private.postgres.database.azure.com" -> null
+      - public_network_access_enabled     = false -> null
+      - resource_group_name               = "rg-kotlin-identity-federation" -> null
+      - sku_name                          = "GP_Standard_D2ds_v4" -> null
+      - storage_mb                        = 32768 -> null
+      - storage_tier                      = "P4" -> null
+      - tags                              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - version                           = "16" -> null
+      - zone                              = "2" -> null
+        # (3 unchanged attributes hidden)
+
+      - authentication {
+          - active_directory_auth_enabled = false -> null
+          - password_auth_enabled         = true -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # azurerm_postgresql_flexible_server_database.idhub will be destroyed
+  - resource "azurerm_postgresql_flexible_server_database" "idhub" {
+      - charset   = "UTF8" -> null
+      - collation = "en_US.utf8" -> null
+      - id        = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-kif-2f00o/databases/idhub" -> null
+      - name      = "idhub" -> null
+      - server_id = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-kif-2f00o" -> null
+    }
+
+  # azurerm_private_dns_zone.pg will be destroyed
+  - resource "azurerm_private_dns_zone" "pg" {
+      - id                                                    = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/privateDnsZones/kif.private.postgres.database.azure.com" -> null
+      - max_number_of_record_sets                             = 25000 -> null
+      - max_number_of_virtual_network_links                   = 1000 -> null
+      - max_number_of_virtual_network_links_with_registration = 100 -> null
+      - name                                                  = "kif.private.postgres.database.azure.com" -> null
+      - number_of_record_sets                                 = 2 -> null
+      - resource_group_name                                   = "rg-kotlin-identity-federation" -> null
+      - tags                                                  = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+
+      - soa_record {
+          - email         = "azureprivatedns-host.microsoft.com" -> null
+          - expire_time   = 2419200 -> null
+          - fqdn          = "kif.private.postgres.database.azure.com." -> null
+          - host_name     = "azureprivatedns.net" -> null
+          - minimum_ttl   = 10 -> null
+          - refresh_time  = 3600 -> null
+          - retry_time    = 300 -> null
+          - serial_number = 1 -> null
+          - tags          = {} -> null
+          - ttl           = 3600 -> null
+        }
+    }
+
+  # azurerm_private_dns_zone_virtual_network_link.pg will be destroyed
+  - resource "azurerm_private_dns_zone_virtual_network_link" "pg" {
+      - id                    = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/privateDnsZones/kif.private.postgres.database.azure.com/virtualNetworkLinks/pg-link" -> null
+      - name                  = "pg-link" -> null
+      - private_dns_zone_name = "kif.private.postgres.database.azure.com" -> null
+      - registration_enabled  = false -> null
+      - resource_group_name   = "rg-kotlin-identity-federation" -> null
+      - tags                  = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+      - virtual_network_id    = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_resource_group.rg will be destroyed
+  - resource "azurerm_resource_group" "rg" {
+      - id         = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation" -> null
+      - location   = "southeastasia" -> null
+      - name       = "rg-kotlin-identity-federation" -> null
+      - tags       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_role_assignment.acr_pull will be destroyed
+  - resource "azurerm_role_assignment" "acr_pull" {
+      - id                                     = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerRegistry/registries/acrkif2f00o/providers/Microsoft.Authorization/roleAssignments/752b3641-89e5-12c8-0fc7-26af68b17137" -> null
+      - name                                   = "752b3641-89e5-12c8-0fc7-26af68b17137" -> null
+      - principal_id                           = "5085f042-5473-4436-99cb-cdca1b5cb243" -> null
+      - principal_type                         = "ServicePrincipal" -> null
+      - role_definition_id                     = "/subscriptions/<sub>/providers/Microsoft.Authorization/roleDefinitions/7f951dda-4ed3-4680-a7ca-43fe172d538d" -> null
+      - role_definition_name                   = "AcrPull" -> null
+      - scope                                  = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerRegistry/registries/acrkif2f00o" -> null
+      - skip_service_principal_aad_check       = true -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # azurerm_subnet.aks will be destroyed
+  - resource "azurerm_subnet" "aks" {
+      - address_prefixes                              = [
+          - "10.10.0.0/20",
+        ] -> null
+      - default_outbound_access_enabled               = true -> null
+      - id                                            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-aks" -> null
+      - name                                          = "snet-aks" -> null
+      - private_endpoint_network_policies             = "Disabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-kotlin-identity-federation" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "vnet-kif" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_subnet.pg will be destroyed
+  - resource "azurerm_subnet" "pg" {
+      - address_prefixes                              = [
+          - "10.10.16.0/24",
+        ] -> null
+      - default_outbound_access_enabled               = true -> null
+      - id                                            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-pg" -> null
+      - name                                          = "snet-pg" -> null
+      - private_endpoint_network_policies             = "Disabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-kotlin-identity-federation" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "vnet-kif" -> null
+        # (1 unchanged attribute hidden)
+
+      - delegation {
+          - name = "pg" -> null
+
+          - service_delegation {
+              - actions = [
+                  - "Microsoft.Network/virtualNetworks/subnets/join/action",
+                ] -> null
+              - name    = "Microsoft.DBforPostgreSQL/flexibleServers" -> null
+            }
+        }
+    }
+
+  # azurerm_virtual_network.vnet will be destroyed
+  - resource "azurerm_virtual_network" "vnet" {
+      - address_space                  = [
+          - "10.10.0.0/16",
+        ] -> null
+      - dns_servers                    = [] -> null
+      - flow_timeout_in_minutes        = 0 -> null
+      - guid                           = "af0cdcc9-d88e-457f-912d-e317c659f1a9" -> null
+      - id                             = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif" -> null
+      - location                       = "southeastasia" -> null
+      - name                           = "vnet-kif" -> null
+      - private_endpoint_vnet_policies = "Disabled" -> null
+      - resource_group_name            = "rg-kotlin-identity-federation" -> null
+      - subnet                         = [
+          - {
+              - address_prefixes                              = [
+                  - "10.10.0.0/20",
+                ]
+              - default_outbound_access_enabled               = true
+              - delegation                                    = []
+              - id                                            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-aks"
+              - name                                          = "snet-aks"
+              - private_endpoint_network_policies             = "Disabled"
+              - private_link_service_network_policies_enabled = true
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+                # (2 unchanged attributes hidden)
+            },
+          - {
+              - address_prefixes                              = [
+                  - "10.10.16.0/24",
+                ]
+              - default_outbound_access_enabled               = true
+              - delegation                                    = [
+                  - {
+                      - name               = "pg"
+                      - service_delegation = [
+                          - {
+                              - actions = [
+                                  - "Microsoft.Network/virtualNetworks/subnets/join/action",
+                                ]
+                              - name    = "Microsoft.DBforPostgreSQL/flexibleServers"
+                            },
+                        ]
+                    },
+                ]
+              - id                                            = "/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-pg"
+              - name                                          = "snet-pg"
+              - private_endpoint_network_policies             = "Disabled"
+              - private_link_service_network_policies_enabled = true
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "kotlin-identity-federation"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # random_string.suffix will be destroyed
+  - resource "random_string" "suffix" {
+      - id          = "2f00o" -> null
+      - length      = 5 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = "2f00o" -> null
+      - special     = false -> null
+      - upper       = false -> null
+    }
+
+Plan: 0 to add, 0 to change, 27 to destroy.
+
+Changes to Outputs:
+  - acr_login_server      = "acrkif2f00o.azurecr.io" -> null
+  - acr_name              = "acrkif2f00o" -> null
+  - aks_name              = "aks-kif" -> null
+  - key_vault_name        = "kv-kif-2f00o" -> null
+  - kv_identity_client_id = "4d27414b-12ec-4e4f-8002-f70f840c8965" -> null
+  - law_name              = "law-kif-2f00o" -> null
+  - pg_fqdn               = "pg-kif-2f00o.postgres.database.azure.com" -> null
+  - resource_group        = "rg-kotlin-identity-federation" -> null
+  - tenant_id             = "aadb146a-cef8-45e9-b616-894c4e8a63d8" -> null
+azurerm_monitor_data_collection_rule_association.ci: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerService/managedClusters/aks-kif/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsExtension]
+azurerm_key_vault_secret.env["HR_INITIAL_PASSWORD"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/hr-initial-password/af144c5917924cd69d9bb84bf1828434]
+azurerm_key_vault_secret.env["AM_LDAP_PASSWORD"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/am-ldap-password/fe51918c633d472d8ad406e266f71919]
+azurerm_key_vault_secret.env["SAMPLE_APP_CLIENT_SECRET"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/sample-app-client-secret/e6c1aae04adb444a815adccf87cdbcbd]
+azurerm_key_vault_secret.env["AM_ADMIN_PASSWORD"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/am-admin-password/f5af12f1ecb94a1d88bea4eab3cd005f]
+azurerm_role_assignment.acr_pull: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerRegistry/registries/acrkif2f00o/providers/Microsoft.Authorization/roleAssignments/752b3641-89e5-12c8-0fc7-26af68b17137]
+azurerm_key_vault_secret.signing["signing-key-1"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/signing-key-1/aceaa63b60494d91ab5d806bdee46ee4]
+azurerm_key_vault_secret.env["REPORTING_CLIENT_SECRET"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/reporting-client-secret/492715231d6b493cbc452645e5b504c6]
+azurerm_key_vault_secret.env["LDAP_PASSWORD"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/ldap-password/0ed7695cdf5745a496019fcd7bc9c8f9]
+azurerm_key_vault_secret.env["GRAFANA_ADMIN_PASSWORD"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/grafana-admin-password/2d0791c45d3a4bddb8e33c8f08019358]
+azurerm_monitor_data_collection_rule_association.ci: Destruction complete after 15s
+azurerm_key_vault_secret.env["SCIMSYNC_CLIENT_SECRET"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/scimsync-client-secret/84891d105bd049a8801a88728e1d68f6]
+azurerm_role_assignment.acr_pull: Destruction complete after 17s
+azurerm_postgresql_flexible_server_database.idhub: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-kif-2f00o/databases/idhub]
+azurerm_postgresql_flexible_server_database.idhub: Destruction complete after 33s
+azurerm_key_vault_secret.signing["signing-key-2"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/signing-key-2/5f8c198605c542dda0b2943d56df5dc9]
+azurerm_key_vault_secret.env["SCIMSYNC_CLIENT_SECRET"]: Destruction complete after 38s
+azurerm_key_vault_secret.env["HR_INITIAL_PASSWORD"]: Destruction complete after 53s
+azurerm_key_vault_secret.env["PG_PASSWORD"]: Destroying... [id=https://kv-kif-2f00o.vault.azure.net/secrets/pg-password/4209c4bc12b343e8907640e822ea55ff]
+azurerm_monitor_data_collection_rule.ci: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Insights/dataCollectionRules/dcr-kif-ci]
+azurerm_key_vault_secret.signing["signing-key-1"]: Destruction complete after 53s
+azurerm_container_registry.acr: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerRegistry/registries/acrkif2f00o]
+azurerm_monitor_data_collection_rule.ci: Destruction complete after 6s
+azurerm_postgresql_flexible_server.pg: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-kif-2f00o]
+azurerm_key_vault_secret.env["AM_LDAP_PASSWORD"]: Destruction complete after 1m5s
+azurerm_key_vault_secret.env["LDAP_PASSWORD"]: Destruction complete after 1m5s
+azurerm_key_vault_secret.env["AM_ADMIN_PASSWORD"]: Destruction complete after 1m6s
+azurerm_container_registry.acr: Destruction complete after 14s
+azurerm_key_vault_secret.env["REPORTING_CLIENT_SECRET"]: Destruction complete after 1m10s
+azurerm_key_vault_secret.env["SAMPLE_APP_CLIENT_SECRET"]: Destruction complete after 1m11s
+azurerm_key_vault_secret.env["GRAFANA_ADMIN_PASSWORD"]: Destruction complete after 1m11s
+azurerm_key_vault_secret.signing["signing-key-2"]: Destruction complete after 22s
+azurerm_key_vault_secret.env["PG_PASSWORD"]: Destruction complete after 22s
+azurerm_key_vault.kv: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.KeyVault/vaults/kv-kif-2f00o]
+azurerm_key_vault.kv: Destruction complete after 22s
+azurerm_kubernetes_cluster.aks: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.ContainerService/managedClusters/aks-kif]
+azurerm_postgresql_flexible_server.pg: Destruction complete after 1m46s
+azurerm_private_dns_zone_virtual_network_link.pg: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/privateDnsZones/kif.private.postgres.database.azure.com/virtualNetworkLinks/pg-link]
+azurerm_subnet.pg: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-pg]
+azurerm_subnet.pg: Destruction complete after 14s
+azurerm_private_dns_zone_virtual_network_link.pg: Destruction complete after 2m57s
+azurerm_private_dns_zone.pg: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/privateDnsZones/kif.private.postgres.database.azure.com]
+azurerm_private_dns_zone.pg: Destruction complete after 17s
+azurerm_kubernetes_cluster.aks: Destruction complete after 5m12s
+azurerm_subnet.aks: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif/subnets/snet-aks]
+azurerm_log_analytics_workspace.law: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.OperationalInsights/workspaces/law-kif-2f00o]
+azurerm_log_analytics_workspace.law: Destruction complete after 13s
+random_string.suffix: Destroying... [id=2f00o]
+random_string.suffix: Destruction complete after 0s
+azurerm_subnet.aks: Destruction complete after 17s
+azurerm_virtual_network.vnet: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation/providers/Microsoft.Network/virtualNetworks/vnet-kif]
+azurerm_virtual_network.vnet: Destruction complete after 14s
+azurerm_resource_group.rg: Destroying... [id=/subscriptions/<sub>/resourceGroups/rg-kotlin-identity-federation]
+azurerm_resource_group.rg: Destruction complete after 14s
+
+Destroy complete! Resources: 27 destroyed.
+[10:47:20] destroy finished 2026-12-18T10:47:20Z
+destroy rc=0

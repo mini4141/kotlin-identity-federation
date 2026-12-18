@@ -1,0 +1,18 @@
+verify-destroyed @ 2026-12-18T10:47:29Z (subscription redacted, region southeastasia)
+OK    resource group rg-kotlin-identity-federation exists
+OK    AKS clusters named aks-kif
+OK    PostgreSQL flexible servers pg-kif-*
+OK    container registries acrkif*
+OK    key vaults kv-kif-*
+OK    soft-deleted key vaults kv-kif-*
+OK    node resource group MC_rg-kotlin-identity-federation_aks-kif_*
+OK    public IPs of the cluster LB
+ERROR: the following arguments are required: --resource-group/-g
+
+https://aka.ms/cli_ref
+Read more about the command in reference docs
+OK    managed disks of the cluster
+OK    Log Analytics workspaces law-kif-*
+--- tag query (Project=kotlin-identity-federation)
+OK    no tagged resources
+RESULT: nothing billable remains

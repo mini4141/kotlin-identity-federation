@@ -25,3 +25,4 @@
 | 2026-12-18 | Secrets on AKS: Key Vault + Secrets Store CSI driver (AKS add-on identity, access policy `Get`), synced to the `idhub-secrets` Secret; signing keys mounted as files | Same env names as locally; Terraform copies `.local/.env` and `.local/keys` into Key Vault |
 | 2026-12-18 | Log Analytics retention 30 days (the minimum for PerGB2018), daily cap 1 GB; the workspace is deleted with the resource group | The 1-day retention in the guardrails is not possible on this SKU |
 | 2026-12-18 | gitlab-ci-local 4.78.0 runs in a `node:24-bookworm` container with the Docker socket (`scripts/gitlab-ci-local.sh`) | It needs rsync, which Git Bash lacks |
+| 2026-12-18 | Terraform adds the Container Insights data collection rule and its association | With managed-identity auth the monitoring add-on ingests nothing without a DCR (found when Log Analytics stayed empty) |
